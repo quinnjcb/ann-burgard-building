@@ -220,6 +220,12 @@ img,svg{display:block}
 .f1{grid-column:1/8}.f1 .frame{aspect-ratio:4/3}
 .f2{grid-column:8/13;margin-top:clamp(60px,12vw,190px)}.f2 .frame{aspect-ratio:4/5}
 .f3{grid-column:3/11;margin-top:clamp(10px,3vw,50px)}.f3 .frame{aspect-ratio:16/9}
+.jobs{list-style:none;margin-top:clamp(70px,11vh,130px);border-bottom:1px solid var(--rule)}
+.jobs li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1fr);align-items:baseline;gap:6px 28px;padding:clamp(18px,2.6vh,28px) 0;border-top:1px solid var(--rule)}
+.jobs .where{font:500 11.5px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.jobs h3{font:400 clamp(24px,2.6vw,38px)/1.08 var(--display);letter-spacing:-.006em}
+.jobs p{font-size:15px;color:var(--mute);max-width:420px;justify-self:end;width:100%}
+@media (max-width:860px){.jobs li{grid-template-columns:minmax(0,1fr)}.jobs p{justify-self:start}}
 
 /* ---------- contact ---------- */
 .contact{padding:clamp(90px,15vh,180px) var(--gut) 0}
@@ -458,7 +464,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid curren
 <section class="work" id="work">
   <div class="work-head">
     <h2>Selected work</h2>
-    <p>Three or four finished projects go here, each with a handful of photographs and a line about what was done.</p>
+    <p>A few of the jobs Ann remembers best, in Santa Barbara and Los Angeles. Photographs to follow.</p>
   </div>
   <!-- To add a real photo, replace the <svg> and <span> inside a .frame with:
        <img src="images/your-photo.jpg" alt="What the photo shows" loading="lazy">
@@ -466,17 +472,26 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid curren
   <div class="grid">
     <figure class="f1" data-speed="-.05">
       <div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Photograph</span></div>
-      <figcaption><em>Kitchen and two bathrooms</em><span>Santa Barbara</span></figcaption>
+      <figcaption><em>12 East Carrillo</em><span>Downtown Santa Barbara</span></figcaption>
     </figure>
     <figure class="f2" data-speed=".07">
       <div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Photograph</span></div>
-      <figcaption><em>Project name</em><span>Neighborhood</span></figcaption>
+      <figcaption><em>Cliff Drive</em><span>Santa Barbara</span></figcaption>
     </figure>
     <figure class="f3" data-speed="-.03">
       <div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Photograph</span></div>
-      <figcaption><em>Project name</em><span>Neighborhood</span></figcaption>
+      <figcaption><em>Back on the Beach Cafe</em><span>Santa Monica</span></figcaption>
     </figure>
   </div>
+  <ol class="jobs">
+    <li><span class="where">Downtown Santa Barbara</span><h3>12 East Carrillo</h3><p>Demolition inside the 1927 Chamber of Commerce building, ahead of its conversion to apartments. The Carrillo Street front stays.</p></li>
+    <li><span class="where">Santa Barbara</span><h3>Cliff Drive</h3><p>Alterations, an accessory dwelling unit and an addition to a 1954 house on a flat acre and a half.</p></li>
+    <li><span class="where">Santa Barbara Riviera</span><h3>Franceschi Road</h3><p>A single-level 1961 house high on the Riviera, with mountain views.</p></li>
+    <li><span class="where">Montecito</span><h3>School House Road</h3><p>A Montecito house on about an acre and a half.</p></li>
+    <li><span class="where">Santa Barbara</span><h3>Vista Del Mar Drive</h3><p>A compact 1956 house near Arroyo Burro Beach.</p></li>
+    <li><span class="where">Santa Monica</span><h3>Back on the Beach Cafe</h3><p>The caf&eacute; on the sand beside the Annenberg Community Beach House.</p></li>
+    <li><span class="where">Santa Monica</span><h3>Back on Broadway</h3><p>A neighborhood caf&eacute; that served Broadway for 38 years before closing in 2019.</p></li>
+  </ol>
 </section>
 
 <section class="contact dark" id="contact">
