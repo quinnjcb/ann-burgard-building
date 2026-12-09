@@ -1,546 +1,882 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ann Burgard Building Portfolio</title>
-<meta name="claude:search" content="A working-draft portfolio page for Ann Burgard Building, a licensed general contractor in Santa Barbara. It lists eight favorite jobs in Santa Monica, Burbank, Santa Barbara and Montecito as numbered sheets, each with a photo placeholder, a short description and the permit work on record at the address. It is styled like a construction drawing set with a sheet index and title blocks. Dashed fields mark details still to be filled in.">
+<title>Ann Burgard Building | General Contractor, Santa Barbara</title>
+<meta name="description" content="Ann Burgard Building is a licensed general contractor in Santa Barbara, California. Remodels, additions, ADUs and finish work since 1995. CA Lic. #708333.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ann Burgard Building | General Contractor, Santa Barbara">
+<meta property="og:description" content="Remodels, additions, ADUs and finish work in Santa Barbara since 1995. CA Lic. #708333.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='black'/%3E%3Cpath d='M11 27V14a5 5 0 0 1 10 0v13z' fill='white'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"GeneralContractor","name":"Ann Burgard Building","legalName":"Ann Burgard Building & Finishing","telephone":"+1-805-705-2729","foundingDate":"1995","founder":{"@type":"Person","name":"Ann Burgard"},"address":{"@type":"PostalAddress","addressLocality":"Santa Barbara","addressRegion":"CA","addressCountry":"US"},"areaServed":"Santa Barbara, California","hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"California contractor's license #708333, Class B General Building"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  /* Layout idea: a drawing set. Sheet index up front, then one bordered sheet per job,
-     each closed by a title-block strip, on drafting-vellum paper with dark ink. */
-  --paper: #e9ede8;
-  --sheet: #f6f8f3;
-  --ink: #16222e;
-  --muted: #55626e;
-  --line: #b4bfc1;
-  --chalk: #1857b8;
-  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  /* Single theme by choice: the page always renders light, whatever the visitor's system setting. */
-  color-scheme: light;
+:root{
+  --ink:#0c0c0c;
+  --paper:#ffffff;
+  --mute:#6a6a6a;
+  --mute-inv:#9a9a9a;
+  --rule:rgba(12,12,12,.16);
+  --rule-inv:rgba(255,255,255,.22);
+  --gut:clamp(20px,5.6vw,88px);
+  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;
+  --serif:"Libre Caslon Text",Georgia,serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.label{font:500 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:22px var(--gut);color:#fff;mix-blend-mode:difference;pointer-events:none;transition:transform .35s ease}
+.top.away{transform:translateY(-110%)}
+.top:focus-within{transform:none}
+.top a,.top button{pointer-events:auto;text-decoration:none}
+.top-end{display:flex;align-items:center;gap:10px}
+.top .short,.top .menu-btn{display:none}
+.brand{font:400 18px/1 var(--serif);letter-spacing:.01em;white-space:nowrap}
+.top nav{display:flex;gap:34px}
+.top nav a{font:500 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
+.top nav a:hover{border-bottom-color:currentColor}
+.btn{display:inline-block;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:17px 28px;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.top .btn{padding:12px 16px;letter-spacing:.08em}
+.top .btn:hover{background:#fff;color:#000}
+
+/* ---------- scroll scene ---------- */
+.scene{position:relative;height:816vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+#elev{position:absolute;inset:0;width:100%;height:100%;--u:1;--k:1}
+#elev .d{fill:none;stroke:var(--ink);stroke-dasharray:1 1;stroke-dashoffset:1;stroke-linecap:butt;stroke-linejoin:miter}
+#elev .h{stroke-width:calc(1.9px*var(--u)*var(--k))}
+#elev .m{stroke-width:calc(1.15px*var(--u)*var(--k))}
+#elev .l{stroke-width:calc(.7px*var(--u)*var(--k))}
+#elev .still{stroke-dasharray:none;stroke-dashoffset:0}
+#elev text{font:500 10.5px var(--sans);font-size:calc(10.5px*var(--u)*var(--tk,1));letter-spacing:.06em;fill:var(--ink);text-anchor:middle}
+#elev .mask{fill:var(--paper);stroke:none}
+.intro-fade{opacity:0;animation:fadeIn 1.4s .25s ease forwards}
+.intro-draw{animation:drawIn 1.9s .15s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+
+.hero{position:absolute;left:var(--gut);top:clamp(96px,15vh,150px);max-width:min(92vw,760px)}
+.hero h1{font:400 clamp(46px,min(7.1vw,13vh),108px)/.98 var(--display);letter-spacing:-.012em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.09s}
+@keyframes rise{to{transform:none}}
+.hero p{margin-top:26px;max-width:330px;font-size:15px;line-height:1.5;color:var(--mute);opacity:0;animation:fadeIn 1s .7s ease forwards}
+.hero p b{display:block;font-weight:500;color:var(--ink)}
+
+.cue{position:absolute;right:var(--gut);bottom:34px;display:flex;align-items:center;gap:12px;color:var(--mute)}
+.cue::after{content:"";width:1px;height:44px;background:var(--ink);transform-origin:top;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* skip link: white + difference blend, so it reads on the white drawing and on the black interior */
+.skip{position:absolute;left:var(--gut);bottom:20px;z-index:2;padding:14px 0;color:#fff;mix-blend-mode:difference;text-decoration:none}
+.skip span{padding-bottom:5px;border-bottom:1px solid currentColor}
+.skip:hover span{border-bottom-width:2px}
+
+.caps{position:absolute;left:var(--gut);top:clamp(104px,16vh,160px);width:min(320px,calc(100vw - 2*var(--gut)))}
+.cap{position:absolute;left:0;top:0;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.cap.on{opacity:1;transform:none}
+.cap .n{display:flex;align-items:center;gap:12px;color:var(--mute);margin-bottom:14px}
+.cap .n::after{content:"";height:1px;width:44px;background:var(--ink)}
+.cap h2{font:400 clamp(34px,3.5vw,50px)/1 var(--display);margin-bottom:12px}
+.cap p{font-size:15px;line-height:1.5;color:#3a3a3a}
+
+.inside{position:absolute;left:var(--gut);top:clamp(100px,15.5vh,150px);color:#fff;opacity:0;pointer-events:none}
+.inside .label{color:var(--mute-inv);margin-bottom:20px}
+.inside h2{font:400 clamp(44px,min(7.4vw,11.5vh),116px)/.96 var(--display);letter-spacing:-.012em}
+#room{position:absolute;inset:0;width:100%;height:100%;--u:1;--k:1;opacity:0;visibility:hidden;pointer-events:none}
+#room .d{fill:none;stroke:#fff;stroke-dasharray:1 1;stroke-dashoffset:1;stroke-linecap:butt}
+#room .h{stroke-width:calc(1.9px*var(--u)*var(--k))}
+#room .m{stroke-width:calc(1.15px*var(--u)*var(--k))}
+#room .l{stroke-width:calc(.7px*var(--u)*var(--k));opacity:.75}
+#room text{font:500 10.5px var(--sans);font-size:calc(10.5px*var(--u));letter-spacing:.06em;fill:#fff;text-anchor:middle}
+.svc-h{display:none;font:400 clamp(44px,7.4vw,116px)/.96 var(--display);margin:40px 0 50px}
+
+/* ---------- phone menu ---------- */
+.menu{position:fixed;inset:0;z-index:40;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:104px var(--gut) 30px;overflow:auto}
+.menu[hidden]{display:none}
+.menu nav a{display:block;font:400 44px/1 var(--display);text-decoration:none;padding:18px 0 20px;border-bottom:1px solid var(--rule-inv)}
+.menu nav a:first-child{border-top:1px solid var(--rule-inv)}
+.menu-foot{display:flex;flex-direction:column;gap:12px;font-size:14px;color:#b9b9b9}
+.menu-foot a{font:400 30px/1 var(--display);color:#fff;text-decoration:none}
+
+/* ---------- services ---------- */
+.dark{background:var(--ink);color:#fff}
+.svc,.work{scroll-margin-top:88px}
+.svc{padding:clamp(24px,5vh,56px) var(--gut) clamp(90px,14vh,170px)}
+.rows{list-style:none;border-bottom:1px solid var(--rule-inv)}
+.rows li{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr);align-items:baseline;gap:0 28px;
+  padding:clamp(22px,3.2vh,34px) 0;border-top:1px solid var(--rule-inv);position:relative;transition:background .18s,color .18s,padding .25s}
+.rows li .n{color:var(--mute-inv);font:500 11.5px/1 var(--sans);letter-spacing:.14em}
+.rows li h3{font:400 clamp(30px,4vw,62px)/1.02 var(--display);letter-spacing:-.008em}
+.rows li p{color:#b9b9b9;font-size:15.5px;max-width:420px;justify-self:end;width:100%}
+@media(hover:hover){
+  .rows li:hover{background:#fff;color:var(--ink);padding-left:22px;padding-right:22px}
+  .rows li:hover p,.rows li:hover .n{color:#333}
+}
+.svc-note{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;color:#b9b9b9;font-size:15px}
+.svc-note .btn{color:#fff}
+.svc-note .btn:hover{background:#fff;color:var(--ink)}
+
+/* ---------- process: a timeline drawn like the dimension strings on the house ---------- */
+.how{padding:clamp(90px,15vh,180px) var(--gut) 0}
+.how-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:clamp(48px,8vh,92px)}
+.how-head .label{color:var(--mute);margin-bottom:22px}
+.how-head h2{font:400 clamp(40px,6vw,96px)/.98 var(--display);letter-spacing:-.012em}
+.how-head>p{max-width:360px;font-size:15px;color:var(--mute)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;--p:1}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:0 0;transform:scaleX(var(--p))}
+.steps li{position:relative;padding:34px 28px 0 0;transition:opacity .5s ease,transform .5s ease}
+.steps li::before{content:"";position:absolute;left:0;top:-9px;width:1px;height:19px;background:var(--ink);transform:rotate(45deg)}
+.js .steps li{opacity:0;transform:translateY(10px)}
+.js .steps li.on{opacity:1;transform:none}
+.steps .n{display:block;color:var(--mute);margin-bottom:18px}
+.steps h3{font:400 clamp(24px,2.1vw,32px)/1.08 var(--display);letter-spacing:-.006em;margin-bottom:12px;min-height:2.16em}   /* two lines, so the paragraphs start level */
+.steps p{font-size:15px;line-height:1.55;color:#3a3a3a}
+@media(max-width:1180px){
+  .steps{grid-template-columns:1fr;padding-left:30px}
+  .steps::before{right:auto;bottom:0;width:1px;height:auto;transform:scaleY(var(--p))}
+  .steps li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 36px;align-items:baseline;padding:0 0 44px}
+  .steps li:last-child{padding-bottom:6px}
+  .steps li::before{left:-30px;top:-4px}
+  .steps .n{grid-column:1/-1;margin-bottom:14px}
+  .steps h3{font-size:clamp(26px,3.6vw,34px);margin-bottom:10px;min-height:0}
+  .steps p{max-width:520px}
+}
+@media(max-width:640px){
+  .steps{padding-left:24px}
+  .steps li{grid-template-columns:1fr;padding-bottom:38px}
+  .steps li::before{left:-24px}
 }
 
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.55;
-}
-a { color: var(--chalk); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; }
+/* ---------- about ---------- */
+.about{padding:clamp(90px,16vh,190px) var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:start}
+.frame{position:relative;border:1px solid var(--ink);background:transparent}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.frame line{stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.28}
+.frame span{position:absolute;left:14px;bottom:12px;background:var(--paper);padding:5px 8px;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.portrait{aspect-ratio:4/5;position:sticky;top:110px}
+.about .label{color:var(--mute);margin-bottom:28px}
+.lede{font:400 clamp(26px,3.05vw,46px)/1.2 var(--display);letter-spacing:-.006em}
+.lede .w{opacity:.14;transition:opacity .25s linear}
+.lede .w.lit{opacity:1}
+.about .body{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;font:400 16px/1.65 var(--serif);color:#2c2c2c}
+.sig{margin-top:44px;padding-top:18px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.sig b{font-weight:500}
 
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 40px 20px 72px;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
-}
+/* ---------- credentials ---------- */
+.creds{padding:0 var(--gut) clamp(90px,14vh,170px)}
+.creds dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.creds div{padding:22px 24px 30px 0;border-bottom:1px solid var(--rule)}
+.creds dt{color:var(--mute);font:500 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.creds dd{font:400 clamp(21px,1.9vw,27px)/1.2 var(--display)}
+.creds p{margin-top:18px;font-size:14px;color:var(--mute)}
 
-.data {
-  font-family: var(--font-data);
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+/* ---------- community ---------- */
+.brigade{padding:clamp(90px,15vh,180px) var(--gut) clamp(90px,14vh,170px);margin-bottom:clamp(90px,14vh,170px)}
+.brigade-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,110px);align-items:start}
+.brigade .label{color:var(--mute-inv);margin-bottom:24px;line-height:1.6}
+.dark .lede .w{opacity:.24}
+.dark .lede .w.lit{opacity:1}
+.brigade .body{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;font:400 16px/1.65 var(--serif);color:#cfcfcf}
+.brigade blockquote{margin-top:48px;padding-top:24px;border-top:1px solid var(--rule-inv)}
+.brigade blockquote p{font:400 clamp(26px,2.7vw,42px)/1.14 var(--display);letter-spacing:-.006em}
+.brigade blockquote footer{margin-top:14px;font-size:13.5px;color:#b9b9b9}
+.brigade .btn{margin-top:40px;color:#fff}
+.brigade .btn:hover{background:#fff;color:var(--ink)}
+.dark .frame{border-color:rgba(255,255,255,.7)}
+.dark .frame span{background:var(--ink);color:#fff}
+.brigade .frame{aspect-ratio:4/5;position:sticky;top:110px}
+.facts{margin-top:clamp(56px,9vh,110px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #fff}
+.facts div{padding:22px 24px 0 0}
+.facts dt{color:var(--mute-inv);font:500 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.facts dd{font:400 clamp(21px,1.9vw,27px)/1.2 var(--display)}
 
-/* Fields waiting on her input */
-.tbd {
-  display: inline-block;
-  border: 1.5px dashed var(--chalk);
-  color: var(--chalk);
-  padding: 1px 8px;
-  font-family: var(--font-data);
-  font-size: 12.5px;
-  letter-spacing: 0.03em;
-  text-transform: none;
-  line-height: 1.5;
-}
+/* ---------- work ---------- */
+.work{padding:0 var(--gut) clamp(100px,16vh,200px)}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--ink);margin-bottom:clamp(40px,7vh,84px)}
+.work-head h2{font:400 clamp(40px,6vw,96px)/.98 var(--display);letter-spacing:-.012em}
+.work-head p{max-width:330px;font-size:15px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,38px);align-items:start}
+.grid figure{will-change:transform}
+.grid figcaption{display:flex;justify-content:space-between;gap:14px;margin-top:12px;font-size:14px}
+.grid figcaption em{font:italic 400 15px/1.4 var(--serif)}
+.grid figcaption span{color:var(--mute);white-space:nowrap}
+.f1{grid-column:1/8}.f1 .frame{aspect-ratio:4/3}
+.f2{grid-column:8/13;margin-top:clamp(60px,12vw,190px)}.f2 .frame{aspect-ratio:4/5}
+.f3{grid-column:3/11;margin-top:clamp(10px,3vw,50px)}.f3 .frame{aspect-ratio:16/9}
 
-/* Hero */
-.hero { display: flex; flex-direction: column; gap: 20px; }
-.hero h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(46px, 9vw, 104px);
-  line-height: 0.94;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-  margin: 0;
-  text-wrap: balance;
-  max-width: 13ch;
-}
-.chalkline {
-  height: 3px;
-  background: var(--chalk);
-  width: 100%;
-  transform-origin: left center;
-  animation: snap 700ms cubic-bezier(.2,.8,.2,1) both;
-}
-@keyframes snap { from { transform: scaleX(0.12); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .chalkline { animation: none; } }
-.hero-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
-.hero p { margin: 0; max-width: 58ch; }
-.lede { font-size: 20px; line-height: 1.45; }
-.who { display: flex; flex-direction: column; gap: 6px; }
-.who strong {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
+/* ---------- contact ---------- */
+.contact{padding:clamp(90px,15vh,180px) var(--gut) 0}
+.contact-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,120px);padding-bottom:clamp(80px,12vh,150px)}
+.contact h2{font:400 clamp(44px,6.4vw,104px)/.98 var(--display);letter-spacing:-.012em}
+.contact .tel{display:inline-block;margin-top:clamp(30px,5vh,56px);font:400 clamp(30px,3.6vw,54px)/1 var(--display);text-decoration:none;border-bottom:1px solid #fff;padding-bottom:8px}
+.contact .where{margin-top:26px;color:#b9b9b9;font-size:15px;max-width:340px}
+form{display:grid;gap:26px}
+.field label{display:block;color:var(--mute-inv);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:transparent;color:#fff;border:0;border-bottom:1px solid var(--rule-inv);border-radius:0;
+  font:400 18px/1.4 var(--serif);padding:9px 0 11px;outline:none;-webkit-appearance:none;appearance:none}
+.field textarea{resize:vertical;min-height:96px}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(-45deg,transparent 50%,#fff 50%);background-size:6px 6px;background-position:calc(100% - 9px) 55%,calc(100% - 3px) 55%;background-repeat:no-repeat}
+.field select option{color:#000}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
+.field [aria-invalid="true"]{border-bottom:2px solid #fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.send{justify-self:start;background:#fff;color:var(--ink);border-color:#fff;margin-top:6px}
+.send:hover{background:transparent;color:#fff}
+.form-note a{color:#fff}
+.send[disabled]{opacity:.55;cursor:default}
+.form-note{font-size:14px;line-height:1.5;color:#d0d0d0;min-height:20px;max-width:440px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding:22px 0 26px;border-top:1px solid var(--rule-inv);font-size:13px;color:#b9b9b9}
+.foot a{text-decoration:underline;text-underline-offset:3px}
 
-/* Draft note */
-.draft {
-  border: 1.5px dashed var(--chalk);
-  padding: 14px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 15.5px;
-}
-.draft p { margin: 0; max-width: 78ch; }
+a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
-/* Sheet index */
-h2 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 1.05;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin: 0;
-  text-wrap: balance;
+/* ---------- small screens ---------- */
+@media(max-width:860px){
+  .top nav{display:none}
+  .top .full{display:none}
+  .top .short,.top .menu-btn{display:inline-block}
+  .top .btn{padding:15px 14px}
+  .inside{top:92px}
+  #room{--k:.7}
+  .hero{top:92px}
+  .hero p{margin-top:16px;font-size:14px}
+  .cue{display:none}
+  #elev{--k:.6;--tk:.82}
+  .rows li{grid-template-columns:40px minmax(0,1fr);gap:8px 12px}
+  .rows li p{grid-column:2;justify-self:start}
+  .about{grid-template-columns:1fr}
+  .portrait{position:relative;top:0;max-width:340px}
+  .about .body{grid-template-columns:1fr}
+  .brigade-grid{grid-template-columns:1fr}
+  .brigade .body{grid-template-columns:1fr}
+  .brigade .frame{position:relative;top:0;max-width:340px}
+  .facts{grid-template-columns:1fr}
+  .facts div{padding-bottom:6px}
+  .creds dl{grid-template-columns:1fr 1fr}
+  .f1,.f2,.f3{grid-column:1/-1;margin-top:0}
+  .contact-grid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
 }
-.index { display: flex; flex-direction: column; gap: 14px; }
-.index-scroll { overflow-x: auto; border: 1.5px solid var(--ink); background: var(--sheet); }
-table { border-collapse: collapse; width: 100%; min-width: 620px; }
-th, td {
-  text-align: left;
-  padding: 9px 14px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: baseline;
+@media(max-width:400px){
+  .top{gap:12px}
+  .brand{font-size:16px}
+  .top .btn{padding-left:11px;padding-right:11px}
+  .top-end{gap:8px}
 }
-tr:last-child td { border-bottom: 0; }
-th {
-  font-family: var(--font-data);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 1.5px solid var(--ink);
+@media(max-width:350px){
+  .top .btn:not(.menu-btn){display:none}   /* the number is inside the menu */
 }
-td.no, td.yrs { font-family: var(--font-data); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-td a { font-weight: 600; color: var(--ink); }
-.county td {
-  font-family: var(--font-data);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--chalk);
-  padding-top: 14px;
-}
-
-/* Job sheets */
-.sheets { display: flex; flex-direction: column; gap: 28px; }
-.sheet {
-  border: 1.5px solid var(--ink);
-  background: var(--sheet);
-  display: flex;
-  flex-direction: column;
-  scroll-margin-top: 16px;
-}
-.sheet-body {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0;
-}
-.photo {
-  min-height: 260px;
-  border-right: 1.5px solid var(--ink);
-  background:
-    linear-gradient(to top right, transparent calc(50% - 0.6px), var(--line) calc(50% - 0.6px), var(--line) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
-    linear-gradient(to bottom right, transparent calc(50% - 0.6px), var(--line) calc(50% - 0.6px), var(--line) calc(50% + 0.6px), transparent calc(50% + 0.6px));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.photo span { background: var(--sheet); }
-.text { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.head { display: flex; flex-direction: column; gap: 4px; }
-.sheet h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(32px, 4.6vw, 46px);
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  margin: 0;
-  text-wrap: balance;
-}
-.text p { margin: 0; max-width: 62ch; }
-.record { display: flex; flex-direction: column; gap: 6px; }
-.record ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.record li {
-  display: grid;
-  grid-template-columns: 5.2em minmax(0, 1fr);
-  gap: 12px;
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
-  font-size: 15.5px;
-}
-.record li > span:first-child { font-family: var(--font-data); font-size: 13.5px; font-variant-numeric: tabular-nums; padding-top: 2px; }
-.record small { display: block; font-family: var(--font-data); font-size: 11.5px; color: var(--muted); letter-spacing: 0.03em; }
-.hers { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-.titleblock {
-  display: grid;
-  grid-template-columns: 5.5em minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, 1.4fr);
-  border-top: 1.5px solid var(--ink);
-}
-.titleblock div {
-  padding: 8px 14px 10px;
-  border-right: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-.titleblock div:last-child { border-right: 0; }
-.titleblock b { font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
-.titleblock .big { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; }
-
-/* Footer block */
-.closing { display: flex; flex-direction: column; gap: 14px; }
-.contact {
-  border: 1.5px solid var(--ink);
-  background: var(--sheet);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.contact div { padding: 14px 18px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.contact div:last-child { border-right: 0; }
-.sources { font-size: 14.5px; color: var(--muted); max-width: 80ch; margin: 0; }
-
-@media (max-width: 760px) {
-  .hero-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .sheet-body { grid-template-columns: minmax(0, 1fr); }
-  .photo { min-height: 190px; border-right: 0; border-bottom: 1.5px solid var(--ink); }
-  .text { padding: 20px 18px 22px; }
-  .titleblock { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .titleblock div:nth-child(2) { border-right: 0; }
-  .titleblock div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .contact { grid-template-columns: minmax(0, 1fr); }
-  .contact div { border-right: 0; border-bottom: 1px solid var(--line); }
-  .contact div:last-child { border-bottom: 0; }
+/* a phone turned sideways: name and captions on the left, the house beside them (class set in layout()) */
+.side .top{padding-top:10px;padding-bottom:10px}
+.side .hero{top:66px}
+.side .hero h1{font-size:38px}
+.side .hero p{margin-top:10px;max-width:250px}
+.side .caps{top:70px;width:250px}
+.side .cap .n{margin-bottom:10px}
+.side .cap h2{font-size:30px;margin-bottom:8px}
+.side .cap p{font-size:14px}
+.side .inside{top:66px}
+.side .inside .label{margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){
+  .scene{height:100vh;height:100svh}
+  .cue,.caps,.inside,.skip{display:none}
+  .intro-draw,.intro-fade,.hero p{animation-duration:.01s!important;animation-delay:0s!important}
+  .svc-h{display:block}
+  .hero h1 i{animation:none;transform:none}
+  .lede .w{opacity:1}
+  .js .steps li{opacity:1;transform:none}
 }
 </style>
 </head>
-<body>
-<div class="wrap">
+<body id="top">
 
-  <header class="hero">
-    <span class="data">Ann Burgard Building &middot; Santa Barbara, California</span>
-    <h1>Eight favorite jobs, Santa Monica to Montecito</h1>
-    <div class="chalkline" aria-hidden="true"></div>
-    <div class="hero-row">
-      <p class="lede">Two beach-town caf&eacute;s, a 1927 downtown landmark and five homes between the Riviera and the bluffs. These are the jobs that stuck.</p>
-      <div class="who">
-        <strong>Ann Burgard Building</strong>
-        <span>Ann Burgard, general contractor</span>
-        <span class="data">CSLB License 708333 &middot; B General Building</span>
-        <span class="data">Licensed since 1995</span>
-      </div>
-    </div>
-  </header>
+<header class="top" id="bar">
+  <a class="brand" href="#top">Ann Burgard Building</a>
+  <nav aria-label="Primary">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="top-end">
+    <a class="btn" href="tel:+18057052729" aria-label="Call (805) 705-2729"><span class="full">(805) 705-2729</span><span class="short">Call</span></a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
 
-  <section class="draft" aria-label="Draft note">
-    <span class="data">Working draft</span>
-    <p>Anything in a <span class="tbd">dashed box</span> is waiting on her: her part in each job, the years, contact details and photos. Crossed boxes mark where photos go.</p>
-    <p>The work listed as on record comes from public city and county permit files for each address. It shows what was built there and when. It does not yet say which of it was hers.</p>
-  </section>
-
-  <section class="index" aria-labelledby="index-h">
-    <h2 id="index-h">Sheet index</h2>
-    <div class="index-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">No.</th><th scope="col">Job</th><th scope="col">Where</th><th scope="col">Type</th><th scope="col">On record</th></tr>
-        </thead>
-        <tbody>
-          <tr class="county"><td colspan="5">Los Angeles County</td></tr>
-          <tr><td class="no">01</td><td><a href="#job-01">Back on Broadway</a></td><td>Santa Monica</td><td>Caf&eacute;</td><td class="yrs">1982&ndash;2019</td></tr>
-          <tr><td class="no">02</td><td><a href="#job-02">Back on the Beach Cafe</a></td><td>Santa Monica</td><td>Caf&eacute;</td><td class="yrs">2001&ndash;2004</td></tr>
-          <tr><td class="no">03</td><td><a href="#job-03">Lamer Street</a></td><td>Burbank</td><td>To confirm</td><td class="yrs">None found</td></tr>
-          <tr class="county"><td colspan="5">Santa Barbara County</td></tr>
-          <tr><td class="no">04</td><td><a href="#job-04">Cliff Drive</a></td><td>Santa Barbara</td><td>Residence</td><td class="yrs">2010&ndash;2022</td></tr>
-          <tr><td class="no">05</td><td><a href="#job-05">12 East Carrillo</a></td><td>Downtown Santa Barbara</td><td>Landmark conversion</td><td class="yrs">2025</td></tr>
-          <tr><td class="no">06</td><td><a href="#job-06">Franceschi Road</a></td><td>Santa Barbara Riviera</td><td>Residence</td><td class="yrs">2018&ndash;2025</td></tr>
-          <tr><td class="no">07</td><td><a href="#job-07">School House Road</a></td><td>Montecito</td><td>Residence</td><td class="yrs">2002&ndash;2009</td></tr>
-          <tr><td class="no">08</td><td><a href="#job-08">Vista Del Mar Drive</a></td><td>Santa Barbara</td><td>Residence</td><td class="yrs">2021&ndash;2025</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="sheets" aria-label="Jobs">
-
-    <article class="sheet" id="job-01">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Santa Monica &middot; Caf&eacute;</span>
-            <h3>Back on Broadway</h3>
-          </div>
-          <p>A neighborhood caf&eacute; at 2024 Broadway that opened in 1982 in what had been a small, run-down coffee shop. It served for 38 years and hosted a Thanksgiving dinner for local seniors every year. Restaurant service ended on July 26, 2019.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>1982</span><span>Caf&eacute; opens in the former coffee shop<small>Caf&eacute;-era permits are not in the city's online records</small></span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span class="tbd">Scope and year to add</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">01</span></div>
-        <div><span class="data">Location</span><b>2024 Broadway, Santa Monica</b></div>
-        <div><span class="data">Type</span><b>Caf&eacute; build-out</b></div>
-        <div><span class="data">Status</span><b>Closed 2019</b></div>
-      </div>
-    </article>
-
-    <article class="sheet" id="job-02">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Santa Monica &middot; Caf&eacute;</span>
-            <h3>Back on the Beach Cafe</h3>
-          </div>
-          <p>The sister caf&eacute; to Back on Broadway, with tables set on the sand at 445 Pacific Coast Highway. It sits beside the Annenberg Community Beach House and closed briefly in 2008 while that project was built around it.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>2001</span><span>Three commercial permits, May to November<small>P22504 &middot; E27205 &middot; E27389</small></span></li>
-              <li><span>2004</span><span>Commercial permit, finaled<small>04STP0975</small></span></li>
-              <li><span>2008</span><span>Renovation with a new take-out window, reported by the Santa Monica Daily Press</span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span class="tbd">Scope and year to add</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">02</span></div>
-        <div><span class="data">Location</span><b>445 Pacific Coast Hwy, Santa Monica</b></div>
-        <div><span class="data">Type</span><b>Beachfront caf&eacute;</b></div>
-        <div><span class="data">Status</span><b>Listed as open</b></div>
-      </div>
-    </article>
-
-    <article class="sheet" id="job-03">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Burbank &middot; To confirm</span>
-            <h3>Lamer Street</h3>
-          </div>
-          <p>North Lamer Street runs through a Burbank neighborhood of single-family homes, many built around 1939. No public record turned up for number 715, so the address needs checking with her before this sheet can be filled in.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>&ndash;</span><span>Nothing found<small>Listings on the block run 713, then 718</small></span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span class="tbd">Address, scope and year to add</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">03</span></div>
-        <div><span class="data">Location</span><b>N Lamer St, Burbank</b></div>
-        <div><span class="data">Type</span><b>To confirm</b></div>
-        <div><span class="data">Status</span><b>Address unverified</b></div>
-      </div>
-    </article>
-
-    <article class="sheet" id="job-04">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Santa Barbara &middot; Residence</span>
-            <h3>Cliff Drive</h3>
-          </div>
-          <p>A 1954 house on about 1.6 flat acres beside Hope Ranch, with a detached garage and outbuildings. The permit file shows more than a decade of steady work: alterations, an accessory dwelling unit, then an addition.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>2010&ndash;11</span><span>Alterations<small>PLN2010-00114 &middot; BLD2011-01191</small></span></li>
-              <li><span>2018</span><span>Alteration with accessory dwelling unit<small>BLD2018-00779</small></span></li>
-              <li><span>2020</span><span>Residential addition<small>PLN2020-00010 &middot; BLD2020-01989</small></span></li>
-              <li><span>2022</span><span>Fire sprinklers<small>FIR2022-00183</small></span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">04</span></div>
-        <div><span class="data">Location</span><b>Cliff Drive, Santa Barbara</b></div>
-        <div><span class="data">Type</span><b>Alterations, ADU, addition</b></div>
-        <div><span class="data">Size</span><b>2,000 sq ft in 2010</b></div>
-      </div>
-    </article>
-
-    <article class="sheet" id="job-05">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Downtown Santa Barbara &middot; Landmark conversion</span>
-            <h3>12 East Carrillo</h3>
-          </div>
-          <p>Built in 1927 for the Santa Barbara Chamber of Commerce and later home to Hunt's China Shop. The building is a city Structure of Merit, so its Carrillo Street face stays while the interior becomes apartments, with lofts under the barrel-vaulted ceiling. Cearnal Collective is the architect.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>2024</span><span>Planning approval for the conversion<small>PLN2024-00182</small></span></li>
-              <li><span>Feb 2025</span><span>Alteration permit issued<small>BLD2025-00378</small></span></li>
-              <li><span>Apr 2025</span><span>Demolition permit issued<small>BLD2025-01118</small></span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span>Demolition, per her note</span><span class="tbd">Details to add</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">05</span></div>
-        <div><span class="data">Location</span><b>12 E Carrillo St, Santa Barbara</b></div>
-        <div><span class="data">Type</span><b>Demo, office to housing</b></div>
-        <div><span class="data">Built</span><b>1927</b></div>
-      </div>
-    </article>
-
-    <article class="sheet" id="job-06">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Santa Barbara Riviera &middot; Residence</span>
-            <h3>Franceschi Road</h3>
-          </div>
-          <p>A single-level 1961 home on most of an acre high on the Riviera, with mountain views, cathedral ceilings and a garden waterfall. Recent permits cover an alteration, an addition and a new roof.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>2018</span><span>Alteration<small>BLD2018-00445</small></span></li>
-              <li><span>2022</span><span>Residential addition<small>BLD2022-00732</small></span></li>
-              <li><span>2025</span><span>Reroof and electrical<small>BLD2025-02799 &middot; BLD2025-03053</small></span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">06</span></div>
-        <div><span class="data">Location</span><b>Franceschi Road, Santa Barbara</b></div>
-        <div><span class="data">Type</span><b>Alteration, addition</b></div>
-        <div><span class="data">Lot</span><b>0.91 acre</b></div>
-      </div>
-    </article>
-
-    <article class="sheet" id="job-07">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Montecito &middot; Residence</span>
-            <h3>School House Road</h3>
-          </div>
-          <p>A large Montecito house on about an acre and a half, listed as dating to 1915. The 2002 permits describe a near-total rework: interior demolition, a remodel of almost the whole house, a new garage with a workshop above it, and a pool.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>2002</span><span>Interior demolition<small>02EXE-00068</small></span></li>
-              <li><span>2002</span><span>354 sq ft addition, 4,714 sq ft remodel, 462 sq ft porch<small>02BDP-01551</small></span></li>
-              <li><span>2002</span><span>New 704 sq ft garage with an 804 sq ft workshop above<small>02BDP-01553</small></span></li>
-              <li><span>2002</span><span>Swimming pool, 30 by 15 ft<small>02BDP-01812</small></span></li>
-              <li><span>2005</span><span>Tile deck rebuilt, seven doors replaced<small>05BDP-02321</small></span></li>
-              <li><span>2009</span><span>540 sq ft detached storage building<small>09BDP-00290</small></span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">07</span></div>
-        <div><span class="data">Location</span><b>School House Road, Montecito</b></div>
-        <div><span class="data">Type</span><b>Whole-house remodel</b></div>
-        <div><span class="data">Remodel</span><b>4,714 sq ft</b></div>
-      </div>
-    </article>
-
-    <article class="sheet" id="job-08">
-      <div class="sheet-body">
-        <div class="photo"><span class="tbd">Photo to add</span></div>
-        <div class="text">
-          <div class="head">
-            <span class="data">Santa Barbara &middot; Residence</span>
-            <h3>Vista Del Mar Drive</h3>
-          </div>
-          <p>A compact 1956 house of 1,257 square feet near Arroyo Burro Beach, with a deck that looks toward Elings Park. A 2024 listing describes a full interior renovation: kitchen, baths, heating and cooling, flooring, windows and doors.</p>
-          <div class="record">
-            <span class="data">Work on record</span>
-            <ul>
-              <li><span>2021</span><span>Site work<small>BLD2021-00130</small></span></li>
-              <li><span>2024</span><span>Interior renovation, per the sale listing<small>No permit number found</small></span></li>
-              <li><span>2024</span><span>Reroof<small>BLD2024-03144</small></span></li>
-              <li><span>2025</span><span>Seismic retrofit<small>BLD2025-02600</small></span></li>
-            </ul>
-          </div>
-          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
-        </div>
-      </div>
-      <div class="titleblock">
-        <div><span class="data">Job</span><span class="big">08</span></div>
-        <div><span class="data">Location</span><b>Vista Del Mar Drive, Santa Barbara</b></div>
-        <div><span class="data">Type</span><b>Renovation, retrofit</b></div>
-        <div><span class="data">Size</span><b>1,257 sq ft</b></div>
-      </div>
-    </article>
-
-  </section>
-
-  <footer class="closing">
-    <h2>Get in touch</h2>
-    <div class="contact">
-      <div><span class="data">Contractor</span><span>Ann Burgard Building</span></div>
-      <div><span class="data">License</span><span>CSLB 708333, B General Building. Current and active through June 2027.</span></div>
-      <div><span class="data">Contact</span><a href="tel:+18057052729">(805) 705-2729</a><span class="tbd">Email to add</span></div>
-    </div>
-    <p class="sources">Permit history from the City of Santa Barbara, County of Santa Barbara and City of Santa Monica public permit portals, checked December 2026. License details from the Contractors State License Board. Building and caf&eacute; history from the Santa Monica Daily Press, the Santa Barbara Independent, Siteline and public sale listings. House numbers are left off private homes.</p>
-  </footer>
-
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="tel:+18057052729">(805) 705-2729</a>
+    <span>Santa Barbara, California &middot; CA Lic. #708333</span>
+  </div>
 </div>
+
+<main>
+<section class="scene" id="scene" aria-label="How a house gets built">
+  <div class="stage" id="stage">
+    <svg id="elev" role="img" aria-label="Line drawing of a Santa Barbara house, drawn in stages from foundation to finish"></svg>
+    <svg id="room" role="img" aria-label="Line drawing of a finished kitchen inside the house: arched window, plaster range hood, cabinets and open shelves"></svg>
+
+    <div class="hero" id="hero">
+      <h1><span><i>Ann Burgard</i></span><span><i>Building</i></span></h1>
+      <p><b>General contractor in Santa Barbara, California.</b> Licensed since 1995. CA Lic. #708333.</p>
+    </div>
+
+    <div class="caps" aria-hidden="true">
+      <article class="cap" data-i="0">
+        <div class="n label">01 of 03</div>
+        <h2>Foundation</h2>
+        <p>Layout, grading and concrete. It gets checked against the plans before the first wall goes up.</p>
+      </article>
+      <article class="cap" data-i="1">
+        <div class="n label">02 of 03</div>
+        <h2>Framing</h2>
+        <p>Walls, openings and roof. Plumb, level and square, confirmed while it can still be fixed.</p>
+      </article>
+      <article class="cap" data-i="2">
+        <div class="n label">03 of 03</div>
+        <h2>Finish</h2>
+        <p>Tile, windows, doors and trim. Finishing has been in the company name since 1995.</p>
+      </article>
+    </div>
+
+    <a class="skip label" id="skip" href="#services"><span>Skip intro</span></a>
+    <div class="cue label" id="cue">Scroll</div>
+
+    <div class="inside" id="inside">
+      <p class="label">Inside</p>
+      <h2>What we build</h2>
+    </div>
+  </div>
+</section>
+
+<section class="svc dark" id="services">
+  <h2 class="svc-h">What we build</h2>
+  <ol class="rows">
+    <li><span class="n">01</span><h3>Remodels</h3><p>Kitchens, bathrooms and whole-house renovations, in homes people are usually still living in.</p></li>
+    <li><span class="n">02</span><h3>Additions</h3><p>New rooms and second stories, framed and finished so they read as part of the original house.</p></li>
+    <li><span class="n">03</span><h3>Accessory dwelling units</h3><p>Detached and attached ADUs, from the permit set through final inspection.</p></li>
+    <li><span class="n">04</span><h3>Finish carpentry</h3><p>Doors, trim, cabinetry and built-ins, installed by carpenters.</p></li>
+    <li><span class="n">05</span><h3>Fire and water restoration</h3><p>Repair and rebuilding after fire, flood and storm damage.</p></li>
+    <li><span class="n">06</span><h3>Commercial</h3><p>Tenant improvements and commercial remodels.</p></li>
+  </ol>
+  <div class="svc-note">
+    <p>Not sure which of these your project is? Most start as a phone call.</p>
+    <a class="btn" href="#contact">Start a project</a>
+  </div>
+</section>
+
+<section class="how" id="process">
+  <div class="how-head">
+    <div>
+      <p class="label">Process</p>
+      <h2>How a project goes</h2>
+    </div>
+    <p>The order is about the same on every job, whether it is one bathroom or a whole house.</p>
+  </div>
+  <ol class="steps" id="steps">
+    <li><span class="n label">01</span><h3>Call and site visit</h3><p>It starts with a phone call. Ann comes out to see the house, hears what you have in mind and takes measurements.</p></li>
+    <li><span class="n label">02</span><h3>Estimate and contract</h3><p>You get a written estimate with the scope spelled out, and a written contract before any work begins. On a home improvement job, California caps the down payment at $1,000 or 10 percent of the price, whichever is less.</p></li>
+    <li><span class="n label">03</span><h3>Plans and permits</h3><p>Work that needs a permit gets one. Drawings and approvals are settled before demolition starts.</p></li>
+    <li><span class="n label">04</span><h3>Construction</h3><p>Ann runs the job, so there is one person to call. Any change to the scope is written up and agreed before that work is done.</p></li>
+    <li><span class="n label">05</span><h3>Inspection and walkthrough</h3><p>The work passes its final inspection. Then you and Ann walk through it together and make a list. The job is finished when the list is.</p></li>
+  </ol>
+</section>
+
+<section class="about" id="about">
+  <div class="frame portrait"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Portrait of Ann</span></div>
+  <div>
+    <p class="label">About</p>
+    <p class="lede" id="lede">Ann Burgard started out building sets for film and television in Los Angeles. In 1995 she earned her contractor's license and opened her own company. She has been building houses ever since.</p>
+    <div class="body">
+      <p>The company moved to Santa Barbara in 2010. It is still owner-run: Ann holds the license, writes the estimate and is the person you call when something comes up on site.</p>
+      <p>Outside of work she volunteers with the Santa Barbara Bucket Brigade, which she joined in a skid steer after the 2018 Montecito debris flow.</p>
+    </div>
+    <div class="sig"><b>Ann Burgard, owner</b><span>Santa Barbara, California</span></div>
+  </div>
+</section>
+
+<section class="creds" aria-label="License and insurance">
+  <dl>
+    <div><dt>License</dt><dd>CA #708333</dd></div>
+    <div><dt>Classification</dt><dd>B, General Building</dd></div>
+    <div><dt>Licensed since</dt><dd>June 1995</dd></div>
+    <div><dt>Coverage</dt><dd>Bonded, workers' comp insured</dd></div>
+    <div><dt>Certification</dt><dd>EPA Lead-Safe</dd></div>
+    <div><dt>Member</dt><dd>Santa Barbara Contractors Association</dd></div>
+  </dl>
+  <p>License status can be checked any time at <a href="https://www.cslb.ca.gov/708333" target="_blank" rel="noopener">cslb.ca.gov</a>.</p>
+</section>
+
+<section class="brigade dark" id="community">
+  <div class="brigade-grid">
+    <div>
+      <p class="label">Community &middot; Santa Barbara Bucket Brigade</p>
+      <p class="lede">In January 2018 a debris flow came down through Montecito. Ann spent the weeks that followed in a skid steer, clearing mud from her neighbors' yards.</p>
+      <div class="body">
+        <p>The Santa Barbara Bucket Brigade started after the debris flow, when a handful of residents put out a call for volunteers to dig out homes. Within two months, 2,000 people had signed up.</p>
+        <p>Seven weeks in, cofounder Abe Powell told KEYT News that Ann had been out working nearly every day. She has volunteered as an equipment operator and team captain since 2018, and serves on the board.</p>
+      </div>
+      <blockquote>
+        <p>&ldquo;I&rsquo;m a general contractor&hellip; This is what I do.&rdquo;</p>
+        <footer>Ann Burgard to KEYT News, March 1, 2018</footer>
+      </blockquote>
+      <a class="btn" href="https://sbbucketbrigade.org/" target="_blank" rel="noopener">Visit the Bucket Brigade</a>
+    </div>
+    <div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Photograph: Ann at work, 2018</span></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Debris flow</dt><dd>January 9, 2018</dd></div>
+    <div><dt>Volunteers in two months</dt><dd>2,000</dd></div>
+    <div><dt>Ann&rsquo;s roles</dt><dd>Equipment operator, team captain, board member</dd></div>
+  </dl>
+</section>
+
+<section class="work" id="work">
+  <div class="work-head">
+    <h2>Selected work</h2>
+    <p>Three or four finished projects go here, each with a handful of photographs and a line about what was done.</p>
+  </div>
+  <!-- To add a real photo, replace the <svg> and <span> inside a .frame with:
+       <img src="images/your-photo.jpg" alt="What the photo shows" loading="lazy">
+       Photos display in black and white; delete "filter:grayscale(1)" in the CSS to show them in colour. -->
+  <div class="grid">
+    <figure class="f1" data-speed="-.05">
+      <div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Photograph</span></div>
+      <figcaption><em>Kitchen and two bathrooms</em><span>Santa Barbara</span></figcaption>
+    </figure>
+    <figure class="f2" data-speed=".07">
+      <div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Photograph</span></div>
+      <figcaption><em>Project name</em><span>Neighborhood</span></figcaption>
+    </figure>
+    <figure class="f3" data-speed="-.03">
+      <div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>Photograph</span></div>
+      <figcaption><em>Project name</em><span>Neighborhood</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="contact dark" id="contact">
+  <div class="contact-grid">
+    <div>
+      <h2>Tell us about the house.</h2>
+      <a class="tel" href="tel:+18057052729">(805) 705-2729</a>
+      <p class="where">Based in Santa Barbara, California. Call or send a few lines about the project and Ann will get back to you.</p>
+    </div>
+    <!-- Netlify reads this form when the site is deployed (name, data-netlify) and collects what visitors send.
+         Turn on "form detection" and an email notification in the Netlify dashboard. -->
+    <form id="form" name="enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="enquiry">
+      <input type="hidden" name="subject" value="Website enquiry, Ann Burgard Building">
+      <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="two">
+        <div class="field"><label class="label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label class="label" for="f-reach">Phone or email</label><input id="f-reach" name="reach" required></div>
+      </div>
+      <div class="field"><label class="label" for="f-type">Type of project</label>
+        <select id="f-type" name="type"><option>Remodel</option><option>Addition</option><option>ADU</option><option>Finish carpentry</option><option>Fire or water damage</option><option>Commercial</option><option>Something else</option></select></div>
+      <div class="field"><label class="label" for="f-msg">A few lines about it</label><textarea id="f-msg" name="msg" rows="3" required></textarea></div>
+      <button class="btn send" type="submit">Send</button>
+      <p class="form-note" id="note" role="status"></p>
+    </form>
+  </div>
+  <footer class="foot">
+    <span>Ann Burgard Building &amp; Finishing</span>
+    <span>CA Contractor's License #708333</span>
+    <span>Santa Barbara, California</span>
+    <span>&copy; <span id="yr">2026</span></span>
+  </footer>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+var NS='http://www.w3.org/2000/svg';
+var svg=document.getElementById('elev'), stage=document.getElementById('stage'), scene=document.getElementById('scene');
+var hero=document.getElementById('hero'), cue=document.getElementById('cue'), inside=document.getElementById('inside');
+var caps=[].slice.call(document.querySelectorAll('.cap'));
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function sm(a,b,t){var x=clamp((t-a)/(b-a),0,1);return x*x*(3-2*x)}
+function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+
+function G(cls){var g=document.createElementNS(NS,'g');if(cls)g.setAttribute('class',cls);svg.appendChild(g);return g}
+function P(g,d,cls){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.setAttribute('class','d '+cls);g.appendChild(p);return p}
+function T(g,x,y,s){var t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=s;g.appendChild(t);return t}
+function R(x,y,w,h){return 'M'+x+','+y+'h'+w+'v'+h+'h'+(-w)+'z'}
+
+var draws=[];
+function at(el,a,b){draws.push({el:el,a:a,b:b,p:-1});return el}
+function stag(list,a,b,each){var n=list.length,span=b-a,dur=span*(each||.4),step=n>1?(span-dur)/(n-1):0;
+  list.forEach(function(e,i){at(e,a+i*step,a+i*step+dur)})}
+
+/* geometry: 30 units = 1 foot. Ground line at y = 720. */
+var GY=720;
+function rakeU(x){return 376+.42*Math.abs(x-440)}   /* underside of the gable rake */
+function rakeT(x){return 366+.42*Math.abs(x-440)}   /* top of the gable rake */
+
+var gRoof=G(), gMask=G(), gSil=G(), gFrame=G(), gShell=G(), gFin=G(), gDoor=G(), gSite=G(), gDim=G();
+
+/* --- site: ground, earth hatch, cypress (present from the start) --- */
+var ground=P(gSite,'M-6000,720H8000','h still');ground.classList.add('intro-fade');
+var hatch='';[[-420,-320],[40,150],[1580,1690],[1960,2060]].forEach(function(r){for(var x=r[0];x<r[1];x+=13)hatch+='M'+x+',722l-9,12'});
+P(gSite,hatch,'l still').classList.add('intro-fade');
+function cypress(x,top,w){
+  var d='M'+x+','+GY+'C'+(x-w)+','+(GY-70)+' '+(x-w*.8)+','+(top+110)+' '+x+','+top+
+        'C'+(x+w*.8)+','+(top+110)+' '+(x+w)+','+(GY-70)+' '+x+','+GY;
+  var inner='M'+(x-w*.28)+','+(GY-26)+'C'+(x-w*.5)+','+(GY-120)+' '+(x-w*.3)+','+(top+120)+' '+(x-2)+','+(top+44)+
+            'M'+(x+w*.3)+','+(GY-40)+'C'+(x+w*.46)+','+(GY-130)+' '+(x+w*.24)+','+(top+150)+' '+(x+3)+','+(top+70);
+  return [P(gSite,d,'m'),P(gSite,inner,'l')];
+}
+var trees=[].concat(cypress(1432,404,27),cypress(1492,468,22));
+trees.forEach(function(t,i){t.classList.add('intro-draw');t.style.animationDelay=(.2+i*.12)+'s'});
+
+/* --- proposed outline (story-pole dashes), fades as the real thing goes up --- */
+var sil=document.createElementNS(NS,'path');
+sil.setAttribute('d','M260,720V451.6L232,463.4V453.4L440,366L454.3,372H1042V308H1108V372H1362V452H1340V720');
+sil.setAttribute('class','l');sil.style.fill='none';sil.style.stroke='#0c0c0c';sil.classList.add('intro-fade');gSil.appendChild(sil);
+sil.addEventListener('animationend',function(){sil.classList.remove('intro-fade');sil.style.opacity=1});
+
+/* --- foundation + dimensions --- */
+var fHatch='';for(var x=258;x<1338;x+=15)fHatch+='M'+x+',738l11,-16';
+var found=[P(gSite,'M250,720v19H1350v-19','h'),P(gSite,fHatch,'l')];
+at(found[0],.085,.14);at(found[1],.12,.19);
+var dims=[
+  P(gDim,'M260,750V808M620,750V778M1340,750V808','l'),
+  P(gDim,'M260,770H1340M255,775l10,-10M615,775l10,-10M1335,775l10,-10','l'),
+  P(gDim,'M260,800H1340M255,805l10,-10M1335,805l10,-10','l')];
+stag(dims,.10,.19,.6);
+var dimText=[T(gDim,440,763,'12′-0″'),T(gDim,980,763,'24′-0″'),T(gDim,800,793,'36′-0″')];
+
+/* --- framing, generated at 16 inches on centre --- */
+var openings=[{x1:400,x2:480,top:480,sill:644},{x1:700,x2:750,top:560,sill:610},{x1:815,x2:905,top:495,sill:null},{x1:990,x2:1150,top:540,sill:660}];
+function opAt(x){for(var i=0;i<openings.length;i++){var o=openings[i];if(x>o.x1-12&&x<o.x2+12)return o}return null}
+var studs='',cripples='',gable='';
+for(var sx=260;sx<=1340;sx+=40){
+  var o=opAt(sx);
+  if(!o) studs+='M'+sx+',712V460';
+  else{ if(o.top-14-460>12) cripples+='M'+sx+',460V'+(o.top-14); if(o.sill&&712-(o.sill+6)>12) cripples+='M'+sx+','+(o.sill+6)+'V712'; }
+  if(sx>270&&sx<612) gable+='M'+sx+',452V'+(rakeU(sx)+3).toFixed(1);
+}
+var kings='',heads='';
+openings.forEach(function(o){
+  kings+='M'+(o.x1-4)+',712V460M'+(o.x1-10)+',712V460M'+(o.x2+4)+',712V460M'+(o.x2+10)+',712V460';
+  heads+=R(o.x1-10,o.top-14,o.x2-o.x1+20,12); if(o.sill) heads+='M'+(o.x1-4)+','+(o.sill+6)+'H'+(o.x2+4);
+});
+var rafters='';for(var rx=680;rx<=1340;rx+=60)rafters+='M'+rx+',372V452';
+var frame=[
+  P(gFrame,'M260,712H811M909,712H1340','m'),
+  P(gFrame,studs,'m'),
+  P(gFrame,kings,'m'),
+  P(gFrame,heads,'m'),
+  P(gFrame,cripples,'m'),
+  P(gFrame,'M260,460H1340M260,452H1340','m'),
+  P(gFrame,'M272,461L382,711M1328,461L1178,711','l'),
+  P(gFrame,'M236,461.7L440,376L644,461.7M440,376V452','m'),
+  P(gFrame,gable,'m'),
+  P(gFrame,'M650,372H1340V452','m'),
+  P(gFrame,rafters,'m')];
+stag(frame,.205,.44,.34);
+
+/* --- shell --- */
+var mask=document.createElementNS(NS,'path');
+mask.setAttribute('d','M232,463.4V453.4L440,366L648,453.4V463.4L620,452V720H260V452Z');mask.setAttribute('class','mask');gMask.appendChild(mask);
+var shell=[
+  P(gShell,'M260,720V451.6','h'),
+  P(gShell,'M232,463.4V453.4L440,366L648,453.4V463.4','h'),
+  P(gShell,'M232,463.4L440,376L648,463.4','m'),
+  P(gShell,'M620,720V451.6','h'),
+  P(gShell,'M454.3,372H1362V452H644.8','h'),
+  P(gShell,'M1340,720V452','h'),
+  P(gShell,'M1050,372V318H1100V372M1042,318V308H1108V318Z','h')];
+stag(shell,.44,.575,.42);
+
+/* --- finish --- */
+var ribs='';for(var tx=466;tx<1360;tx+=12){var end=tx<644.8?Math.min(452,rakeT(tx)):452;if(end-378>4)ribs+='M'+tx+',378V'+end.toFixed(1)}
+var scal='M648,452';for(var s2=648;s2<1358;s2+=12)scal+='a6,4.4 0 0 0 12,0';
+var roofFin=[P(gRoof,'M468.6,378H1362','m'),P(gRoof,ribs,'l'),P(gRoof,scal,'m')];
+var fin=[
+  /* arched window in the gable wing */
+  P(gFin,'M400,644V520A40,40 0 0 1 480,520V644Z','h'),
+  P(gFin,'M406,638V520A34,34 0 0 1 474,520V638ZM440,486V638M406,520H474M406,579H474','m'),
+  P(gFin,R(392,644,96,7),'m'),
+  P(gFin,'M451,418A11,11 0 1 1 429,418A11,11 0 1 1 451,418M431,414H449M431,422H449','m'),
+  /* small window */
+  P(gFin,R(700,560,50,50),'h'),
+  P(gFin,'M725,560V610M700,585H750'+R(695,610,60,6),'m'),
+  /* door */
+  P(gFin,'M815,714V540A45,45 0 0 1 905,540V714','h'),
+  P(gFin,'M825,714V540A35,35 0 0 1 895,540V714M848,513V714M872,513V714M889,632A3,3 0 1 1 883,632A3,3 0 1 1 889,632','m'),
+  P(gFin,R(793,714,134,6)+'M934,566h12v20h-12zM940,566v-8','m'),
+  /* window with timber lintel */
+  P(gFin,R(980,526,180,14),'h'),
+  P(gFin,R(990,540,160,120),'h'),
+  P(gFin,'M1030,540V660M1070,540V660M1110,540V660M990,576H1150'+R(984,660,172,7),'m')];
+stag(roofFin,.56,.70,.6);
+stag(fin,.585,.74,.36);
+
+/* door opening: black fill the camera travels into */
+var doorFill=document.createElementNS(NS,'path');
+doorFill.setAttribute('d','M815,714V540A45,45 0 0 1 905,540V714Z');doorFill.style.fill='#0c0c0c';doorFill.style.opacity=0;gDoor.appendChild(doorFill);
+
+/* --- camera --- */
+var W=1,H=1,w0=2000,c0={x:800,y:500},w1=56,c1={x:860,y:630},desk=true,small=false;
+var SKIP=46,skip=document.getElementById('skip'),capsEl=document.querySelector('.caps'),heroP=hero.querySelector('p'),mqSmall=window.matchMedia('(max-width:860px)');
+/* right edge and bottom of each line of the name and tagline, in stage pixels (unaffected by their animations) */
+var h1=hero.querySelector('h1'),meter=document.createElement('canvas').getContext('2d');
+function textBoxes(){
+  var cs=getComputedStyle(h1),x=hero.offsetLeft,y=hero.offsetTop,out=[],pr=heroP.getBoundingClientRect(),rg=document.createRange();
+  meter.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+  [].forEach.call(h1.children,function(sp,i,all){out.push({r:x+meter.measureText(sp.textContent).width,b:y+h1.offsetHeight*(i+1)/all.length})});
+  var tw=document.createTreeWalker(heroP,NodeFilter.SHOW_TEXT),nd;
+  while((nd=tw.nextNode())){rg.selectNodeContents(nd);
+    [].forEach.call(rg.getClientRects(),function(q){if(q.width)out.push({r:x+q.right-pr.left,b:y+heroP.offsetTop+q.bottom-pr.top})})}
+  return out;
+}
+/* the top edge of the house only rises from the eave (x=232) to the ridge, so testing each line's right end is enough */
+function clearOf(boxes,sc,gpx,bx1){
+  for(var i=0;i<boxes.length;i++){
+    var xu=bx1-(.972*W-(boxes[i].r+14))/sc;if(xu<232)continue;
+    var yu=xu<440?rakeT(xu):xu<1042?366:308;
+    if(gpx-(720-yu)*sc<boxes[i].b+12)return false;
+  }
+  return true;
+}
+function layout(){
+  W=stage.clientWidth;H=stage.clientHeight;var asp=W/H;small=mqSmall.matches;desk=!small&&asp>1.05;
+  var side=small&&asp>1.3&&H<520;                      /* a phone turned sideways */
+  document.documentElement.classList.toggle('side',side);
+  var bx0=215,bx1=1525,left,top,capH=0;
+  caps.forEach(function(c){capH=Math.max(capH,c.offsetHeight)});
+  if(desk||side){
+    var gy=.77;w0=Math.max((bx1-bx0)/.72,412*asp/.5);
+    if(side){var tr=hero.offsetLeft+Math.max(heroP.offsetWidth,capsEl.offsetWidth)+18;   /* keep the house clear of the text column */
+      w0=Math.max(w0,(bx1-bx0)*W/Math.max(80,.972*W-tr));gy=.8}
+    var boxes=textBoxes(),n=0;                       /* shrink until the outline stays clear of the name and tagline */
+    while(n++<40&&!clearOf(boxes,W/w0,gy*H,bx1))w0*=1.025;
+    left=bx1-.972*w0;top=GY-gy*(w0/asp);capsEl.style.top='';
+  }else{ /* stacked: name, then the house, then the captions, sized to whatever height is left */
+    var hb=hero.offsetTop+hero.offsetHeight,fit=W*.97/(bx1-bx0),sc=Math.max(.2,Math.min(fit,(H-hb-84-capH-SKIP)/508));
+    var gpx=hb+36+412*sc,ct=gpx+96*sc+(small?14:26);
+    if(ct+capH+6+SKIP>H){ /* too short to stack all three: the captions take the name's place instead */
+      sc=Math.max(.14,Math.min(fit,(H-hb-56-SKIP)/508));gpx=hb+36+412*sc;ct=hero.offsetTop}
+    w0=W/sc;left=(bx0+bx1)/2-w0/2;top=GY-gpx/sc;
+    capsEl.style.top=Math.round(ct)+'px';
+  }
+  c0={x:left+w0/2,y:top+w0/asp/2};
+  w1=Math.min(56,120*asp);
+  layoutRoom();
+}
+
+/* --- interior: where the camera arrives after the door. Same scale, ceiling at y=0, floor at y=270 --- */
+var room=document.getElementById('room'),idraws=[],rs=1,rcx=415,rceil=0,lastRU=-1;
+function RG(){var g=document.createElementNS(NS,'g');room.appendChild(g);return g}
+function istag(list,a,b,each){var n=list.length,span=b-a,dur=span*(each||.4),step=n>1?(span-dur)/(n-1):0;
+  list.forEach(function(e,i){idraws.push({el:e,a:a+i*step,b:a+i*step+dur,p:-1})})}
+function Cc(x,y,r){return 'M'+(x+r)+','+y+'a'+r+','+r+' 0 1 1 '+(-2*r)+',0a'+r+','+r+' 0 1 1 '+(2*r)+',0'}
+var rShell=RG(),rCab=RG(),rUp=RG(),rDet=RG();
+var beams='';[60,196,332,468,604,740].forEach(function(x){beams+=R(x-7,0,14,20)});
+istag([
+  P(rShell,'M-500,270H1300','h'),
+  P(rShell,'M0,270V0H800V270','h'),
+  P(rShell,beams,'m'),
+  P(rShell,'M40,270V100A55,55 0 0 1 150,100V270','h'),
+  P(rShell,'M48,270V100A47,47 0 0 1 142,100V270M0,262H40M150,262H200M770,262H800'+R(171,150,7,11),'l'),
+  P(rShell,'M818,0H842M818,270H842M830,0V270M825,5l10,-10M825,275l10,-10','l')
+],.03,.30,.5);
+var rDim=T(rShell,823,135,'9′-0″');rDim.setAttribute('transform','rotate(-90 823 135)');
+istag([
+  P(rCab,'M200,180H356M434,180H478M553,180H770M200,185H356M434,185H478M553,185H770M200,180V185M770,180V185','h'),
+  P(rCab,'M200,185V258M770,185V258M204,258H478M553,258H766M204,258V270M766,258V270','m'),
+  P(rCab,R(356,180,78,36)+'M350,220H440M395,220V258','m'),
+  P(rCab,'M260,185V258M305,185V258M350,185V258M440,185V258M603,185V258M653,185V258M711,185V258M200,209H260M200,233H260M553,209H653M553,233H653','m'),
+  P(rCab,R(478,180,75,82)+'M482,262V270M549,262V270'+R(485,202,61,48)+'M493,208H538M482,176H549M488,176v-3h20v3M523,176v-3h20v3'+
+    [490,502.5,515.5,528.5,541].map(function(x){return Cc(x,191,3)}).join(''),'m'),
+  P(rCab,'M395,180V152a9,9 0 0 1 18,0v7M387,180v-7M403,180v-7','m')
+],.24,.56,.42);
+istag([
+  P(rUp,'M354,132V85A41,41 0 0 1 436,85V132','h'),
+  P(rUp,'M360,132V85A35,35 0 0 1 430,85V132M395,50V132M360,85H430M360,109H430'+R(349,130,92,5),'m'),
+  P(rUp,R(466,108,99,10)+'M470,108Q474,50 492,34V0M561,108Q557,50 539,34V0','h'),
+  P(rUp,R(210,104,130,4)+R(210,74,130,4)+'M222,108v10l-8,-10M328,108v10l8,-10M222,78v10l-8,-10M328,78v10l8,-10','m'),
+  P(rUp,R(580,40,190,92)+'M643,40V132M707,40V132M576,40H774M578,36H772','h'),
+  P(rUp,R(587,47,49,78)+R(650,47,50,78)+R(714,47,49,78),'l')
+],.46,.76,.4);
+var tile='M200,132H349M441,132H580M200,144H770M200,156H770M200,168H770';
+for(var tr=0;tr<4;tr++){for(var tx2=200+(tr%2?12:24);tx2<770;tx2+=24)tile+='M'+tx2+','+(132+12*tr)+'v12'}
+var hware='M452,198H466';[[299,198],[311,198],[389,231],[401,231],[705,198],[717,198],[639.5,124],[646.5,124],[710.5,124]].forEach(function(q){hware+=Cc(q[0],q[1],1.8)});
+[230,578,628].forEach(function(x){[197,221,246].forEach(function(y){hware+='M'+(x-8)+','+y+'h16'})});
+var objs='M228,94H256A14,10 0 0 1 228,94'+R(270,86,12,18)+R(286,90,10,14)+'M304,101H330M306,98H328M308,95H326'+
+  'M236,74V54h3v-8h4v8h3V74M262,74c-8,-8 -8,-18 0,-24h10c8,6 8,16 0,24'+R(296,52,6,22)+R(303,56,6,18)+R(310,50,7,24);
+istag([P(rDet,tile,'l'),P(rDet,hware,'m'),P(rDet,objs,'m')],.68,.93,.6);
+function layoutRoom(){
+  /* the drawing always sits below the "What we build" heading and inside the screen */
+  var ib=inside.offsetTop+inside.offsetHeight+(small?28:40),tall=small&&W/H<=1.05;
+  rs=tall?Math.min(W*.96/250,H*.4/270):Math.min(W*.9/860,H*.5/270);
+  rs=Math.max(.1,Math.min(rs,(.93*H-ib)/270));
+  var vis=W/rs;rcx=vis>=860?415:vis>560?820-vis/2:455;
+  rceil=ib+Math.max(0,.93*H-ib-270*rs)*.3;
+  lastRU=-1;
+}
+function renderInt(i){
+  var on=i>0;room.style.visibility=on?'visible':'hidden';room.style.opacity=sm(0,.07,i);
+  inside.style.opacity=sm(.02,.16,i);
+  inside.style.transform='translateY('+(20*(1-sm(.02,.16,i)))+'px)';
+  if(!on)return;
+  var s=rs*(1+.12*(1-ease(clamp(i/.88,0,1)))),w=W/s,h=H/s,ceil=rceil;
+  room.setAttribute('viewBox',(rcx-w/2)+' '+(-ceil/s)+' '+w+' '+h);
+  var u=1/s;if(u!==lastRU){lastRU=u;room.style.setProperty('--u',u)}
+  rDim.style.opacity=sm(.24,.32,i);
+  for(var k=0,d,p;k<idraws.length;k++){d=idraws[k];p=clamp((i-d.a)/(d.b-d.a),0,1);
+    if(p!==d.p){d.p=p;d.el.style.strokeDashoffset=1-p;d.el.style.visibility=p>0?'visible':'hidden'}}
+}
+
+var cur=0,target=0,raf=0,lastCap=-2,lastU=-1,SPLIT=.76,STILL=.75*.76;
+function render(t){renderOld(Math.min(1,t/SPLIT));renderInt(reduce?0:clamp((t-.74)/.26,0,1));
+  skip.style.opacity=1-sm(.9,.96,t);skip.style.visibility=t>.96?'hidden':'visible'}
+function renderOld(t){
+  var i,d,p;
+  for(i=0;i<draws.length;i++){d=draws[i];p=clamp((t-d.a)/(d.b-d.a),0,1);
+    if(p!==d.p){d.p=p;d.el.style.strokeDashoffset=1-p;d.el.style.visibility=p>0?'visible':'hidden'}}
+  hero.style.opacity=1-sm(.025,.085,t);
+  hero.style.transform='translateY('+(-28*sm(.025,.085,t))+'px)';
+  hero.style.visibility=t>.09?'hidden':'visible';
+  cue.style.opacity=1-sm(.01,.05,t);
+  var dt=sm(.14,.19,t)*(1-sm(.56,.62,t));for(i=0;i<dimText.length;i++)dimText[i].style.opacity=dt;
+  gDim.style.opacity=1-sm(.56,.62,t);
+  if(!sil.classList.contains('intro-fade')||t>.02){sil.classList.remove('intro-fade');sil.style.opacity=1-sm(.40,.52,t)}
+  gFrame.style.opacity=1-sm(.47,.60,t);
+  doorFill.style.opacity=sm(.735,.78,t);
+
+  var c=t<.085?-1:t<.205?0:t<.50?1:t<.755?2:-1;
+  if(c!==lastCap){lastCap=c;caps.forEach(function(el,k){el.classList.toggle('on',k===c)})}
+
+  var z=ease(clamp((t-.775)/(.955-.775),0,1));
+  var w=w0*Math.pow(w1/w0,z), f=(w-w1)/(w0-w1);
+  var cx=c1.x+(c0.x-c1.x)*f, cy=c1.y+(c0.y-c1.y)*f, h=w*H/W;
+  svg.setAttribute('viewBox',(cx-w/2)+' '+(cy-h/2)+' '+w+' '+h);
+  var u=w/W; if(u!==lastU){lastU=u;svg.style.setProperty('--u',u);var k=small?.6:1;sil.style.strokeDasharray=(5*u*k)+' '+(5*u*k);
+    dimText[0].setAttribute('y',770-5*u);dimText[1].setAttribute('y',770-5*u);dimText[2].setAttribute('y',small?800+13*u:800-5*u);
+    dimText[0].style.display=dimText[1].style.display=small?'none':''}
+  stage.style.background=z>=.999?'#0c0c0c':'';
+  svg.style.visibility=z>=.999?'hidden':'visible';
+}
+function measure(){var r=scene.getBoundingClientRect(),total=scene.offsetHeight-H;return total>0?clamp(-r.top/total,0,1):0}
+function tick(){raf=0;cur+=(target-cur)*.2;if(Math.abs(target-cur)<.0004)cur=target;render(cur);if(cur!==target)raf=requestAnimationFrame(tick)}
+
+/* --- lower page: word reveal, parallax --- */
+var ledes=[].slice.call(document.querySelectorAll('.lede')).map(function(el){
+  var parts=el.textContent.split(' '),words=[];el.textContent='';
+  parts.forEach(function(w,i){var sp=document.createElement('span');sp.className='w';sp.textContent=w;el.appendChild(sp);if(i<parts.length-1)el.appendChild(document.createTextNode(' '));words.push(sp)});
+  return {el:el,words:words}});
+var figs=[].slice.call(document.querySelectorAll('[data-speed]'));
+/* process timeline: the line draws across (or down, when stacked) and each step appears as the line reaches it */
+var stepsEl=document.getElementById('steps'),stepLi=[].slice.call(stepsEl.children),mqStack=window.matchMedia('(max-width:1180px)');
+function how(vh){
+  var r=stepsEl.getBoundingClientRect(),v=mqStack.matches,hh=Math.max(1,r.height);
+  var p=reduce?1:clamp(v?(vh*.8-r.top)/hh:(vh*.88-r.top)/(vh*.5),0,1);
+  stepsEl.style.setProperty('--p',p.toFixed(4));
+  stepLi.forEach(function(li,i){li.classList.toggle('on',reduce||p>=(v?li.offsetTop/hh:i/stepLi.length)+.02)});
+}
+function lower(){
+  var vh=window.innerHeight;
+  how(vh);
+  ledes.forEach(function(L){var r=L.el.getBoundingClientRect(),p=clamp((vh*.86-r.top)/(r.height+vh*.42),0,1),n=Math.round(p*L.words.length);
+    for(var i=0;i<L.words.length;i++)L.words[i].classList.toggle('lit',reduce||i<n)});
+  if(!reduce&&!mqSmall.matches)figs.forEach(function(f){var b=f.getBoundingClientRect();
+    if(b.bottom>-200&&b.top<vh+200){var off=(b.top+b.height/2-vh/2)*parseFloat(f.dataset.speed);f.style.transform='translate3d(0,'+off.toFixed(1)+'px,0)'}});
+  else figs.forEach(function(f){f.style.transform=''});
+}
+
+var topBar=document.querySelector('.top'),lastY=0,menu=document.getElementById('menu'),menuBtn=document.getElementById('menuBtn');
+function bar(){if(!menu.hidden){lastY=window.scrollY;return}
+  var y=window.scrollY,past=y>scene.offsetTop+scene.offsetHeight-window.innerHeight-10;
+  topBar.classList.toggle('away',past&&y>lastY+2?true:(y<lastY-2||!past)?false:topBar.classList.contains('away'));lastY=y}
+var mainEl=document.querySelector('main');
+function setMenu(open){menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'Close':'Menu';
+  mainEl.inert=open;   /* keeps keyboard and screen-reader focus out of the page behind the menu */
+  document.documentElement.style.overflow=open?'hidden':'';if(open)topBar.classList.remove('away')}
+menuBtn.addEventListener('click',function(){setMenu(menu.hidden)});
+menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuBtn.focus()}});
+window.addEventListener('resize',function(){if(!mqSmall.matches&&!menu.hidden)setMenu(false)});
+/* reduced motion: one still drawing of the finished house with the name over it, nothing scrubbed */
+function paint(){
+  if(!reduce){render(cur);return}
+  render(STILL);hero.style.opacity=1;hero.style.visibility='visible';hero.style.transform='';doorFill.style.opacity=0;
+}
+function onScroll(){
+  bar();lower();
+  if(reduce)return;
+  target=measure();if(!raf)raf=requestAnimationFrame(tick);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',function(){layout();lastU=-1;cur=target=reduce?STILL:measure();paint();bar();lower()});
+layout();cur=target=reduce?STILL:measure();paint();bar();lower();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();lastU=-1;paint()});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* --- contact form: sends through Netlify Forms (the site must be hosted on Netlify).
+       If that fails, or the site is hosted somewhere else, the visitor is offered an email with the
+       message already filled in. To change that fallback address, edit the next line.
+       Hosting somewhere other than Netlify? Set VIA_NETLIFY to false. --- */
+var MAIL_TO=['acbbuilder','gmail.com'].join('@'),VIA_NETLIFY=true;
+var form=document.getElementById('form'),note=document.getElementById('note'),sendBtn=form.querySelector('.send');
+function mailUrl(f){
+  var el=f.elements,name=el['name'].value.trim(),reach=el['reach'].value.trim(),type=el['type'].value,msg=el['msg'].value.trim();
+  var body='Name: '+name+'\r\nReach me at: '+reach+'\r\nType of project: '+type+'\r\n\r\n'+msg+'\r\n';
+  return 'mailto:'+MAIL_TO+'?subject='+encodeURIComponent('Project enquiry: '+type+' ('+name+')')+'&body='+encodeURIComponent(body);
+}
+function offerEmail(){
+  note.textContent='';
+  var a=document.createElement('a');a.href=mailUrl(form);a.textContent='Send it by email instead';
+  note.appendChild(document.createTextNode('The message could not be sent from this page. '));
+  note.appendChild(a);
+  note.appendChild(document.createTextNode(', or call (805) 705-2729.'));
+}
+function busy(on){sendBtn.disabled=on;sendBtn.textContent=on?'Sending':'Send'}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(sendBtn.disabled)return;
+  var missing=[form.elements['name'],form.elements['reach'],form.elements['msg']].filter(function(el){var bad=!el.value.trim();el.setAttribute('aria-invalid',String(bad));return bad});
+  if(missing.length){note.textContent='Please add your name, a way to reach you and a few lines about the project.';missing[0].focus();return}
+  if(!VIA_NETLIFY||!window.fetch||!window.URLSearchParams){offerEmail();return}
+  busy(true);note.textContent='';
+  var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},12000);
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString(),signal:ctl?ctl.signal:undefined})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);
+      form.reset();note.textContent='Thank you. Your message was sent, and Ann will get back to you.'})
+    .catch(offerEmail)
+    .then(function(){clearTimeout(timer);busy(false)});
+});
+form.addEventListener('input',function(e){if(e.target.value.trim())e.target.setAttribute('aria-invalid','false')});
+})();
+</script>
 </body>
 </html>
