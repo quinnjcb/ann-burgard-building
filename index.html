@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ann Burgard Building Portfolio</title>
+<meta name="claude:search" content="A working-draft portfolio page for Ann Burgard Building, a licensed general contractor in Santa Barbara. It lists eight favorite jobs in Santa Monica, Burbank, Santa Barbara and Montecito as numbered sheets, each with a photo placeholder, a short description and the permit work on record at the address. It is styled like a construction drawing set with a sheet index and title blocks. Dashed fields mark details still to be filled in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: a drawing set. Sheet index up front, then one bordered sheet per job,
+     each closed by a title-block strip. Light theme is drafting vellum, dark theme is a blueprint. */
+  --paper: #e9ede8;
+  --sheet: #f6f8f3;
+  --ink: #16222e;
+  --muted: #55626e;
+  --line: #b4bfc1;
+  --chalk: #1857b8;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d2440;
+    --sheet: #113052;
+    --ink: #e7eff7;
+    --muted: #a3b8cd;
+    --line: #37587d;
+    --chalk: #8fc4ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d2440;
+  --sheet: #113052;
+  --ink: #e7eff7;
+  --muted: #a3b8cd;
+  --line: #37587d;
+  --chalk: #8fc4ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+a { color: var(--chalk); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.data {
+  font-family: var(--font-data);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Fields waiting on her input */
+.tbd {
+  display: inline-block;
+  border: 1.5px dashed var(--chalk);
+  color: var(--chalk);
+  padding: 1px 8px;
+  font-family: var(--font-data);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  line-height: 1.5;
+}
+
+/* Hero */
+.hero { display: flex; flex-direction: column; gap: 20px; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(46px, 9vw, 104px);
+  line-height: 0.94;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: balance;
+  max-width: 13ch;
+}
+.chalkline {
+  height: 3px;
+  background: var(--chalk);
+  width: 100%;
+  transform-origin: left center;
+  animation: snap 700ms cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes snap { from { transform: scaleX(0.12); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .chalkline { animation: none; } }
+.hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.hero p { margin: 0; max-width: 58ch; }
+.lede { font-size: 20px; line-height: 1.45; }
+.who { display: flex; flex-direction: column; gap: 6px; }
+.who strong {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Draft note */
+.draft {
+  border: 1.5px dashed var(--chalk);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15.5px;
+}
+.draft p { margin: 0; max-width: 78ch; }
+
+/* Sheet index */
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.index { display: flex; flex-direction: column; gap: 14px; }
+.index-scroll { overflow-x: auto; border: 1.5px solid var(--ink); background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; }
+th, td {
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+}
+tr:last-child td { border-bottom: 0; }
+th {
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1.5px solid var(--ink);
+}
+td.no, td.yrs { font-family: var(--font-data); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a { font-weight: 600; color: var(--ink); }
+.county td {
+  font-family: var(--font-data);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  padding-top: 14px;
+}
+
+/* Job sheets */
+.sheets { display: flex; flex-direction: column; gap: 28px; }
+.sheet {
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 16px;
+}
+.sheet-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0;
+}
+.photo {
+  min-height: 260px;
+  border-right: 1.5px solid var(--ink);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.6px), var(--line) calc(50% - 0.6px), var(--line) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.6px), var(--line) calc(50% - 0.6px), var(--line) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.photo span { background: var(--sheet); }
+.text { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.head { display: flex; flex-direction: column; gap: 4px; }
+.sheet h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 4.6vw, 46px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+.text p { margin: 0; max-width: 62ch; }
+.record { display: flex; flex-direction: column; gap: 6px; }
+.record ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.record li {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15.5px;
+}
+.record li > span:first-child { font-family: var(--font-data); font-size: 13.5px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.record small { display: block; font-family: var(--font-data); font-size: 11.5px; color: var(--muted); letter-spacing: 0.03em; }
+.hers { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.titleblock {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, 1.4fr);
+  border-top: 1.5px solid var(--ink);
+}
+.titleblock div {
+  padding: 8px 14px 10px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.titleblock div:last-child { border-right: 0; }
+.titleblock b { font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
+.titleblock .big { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; }
+
+/* Footer block */
+.closing { display: flex; flex-direction: column; gap: 14px; }
+.contact {
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.contact div { padding: 14px 18px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.contact div:last-child { border-right: 0; }
+.sources { font-size: 14.5px; color: var(--muted); max-width: 80ch; margin: 0; }
+
+@media (max-width: 760px) {
+  .hero-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sheet-body { grid-template-columns: minmax(0, 1fr); }
+  .photo { min-height: 190px; border-right: 0; border-bottom: 1.5px solid var(--ink); }
+  .text { padding: 20px 18px 22px; }
+  .titleblock { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .titleblock div:nth-child(2) { border-right: 0; }
+  .titleblock div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .contact div:last-child { border-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="data">Ann Burgard Building &middot; Santa Barbara, California</span>
+    <h1>Eight favorite jobs, Santa Monica to Montecito</h1>
+    <div class="chalkline" aria-hidden="true"></div>
+    <div class="hero-row">
+      <p class="lede">Two beach-town caf&eacute;s, a 1927 downtown landmark and five homes between the Riviera and the bluffs. These are the jobs that stuck.</p>
+      <div class="who">
+        <strong>Ann Burgard Building</strong>
+        <span>Ann Burgard, general contractor</span>
+        <span class="data">CSLB License 708333 &middot; B General Building</span>
+        <span class="data">Licensed since 1995</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="draft" aria-label="Draft note">
+    <span class="data">Working draft</span>
+    <p>Anything in a <span class="tbd">dashed box</span> is waiting on her: her part in each job, the years, contact details and photos. Crossed boxes mark where photos go.</p>
+    <p>The work listed as on record comes from public city and county permit files for each address. It shows what was built there and when. It does not yet say which of it was hers.</p>
+  </section>
+
+  <section class="index" aria-labelledby="index-h">
+    <h2 id="index-h">Sheet index</h2>
+    <div class="index-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">No.</th><th scope="col">Job</th><th scope="col">Where</th><th scope="col">Type</th><th scope="col">On record</th></tr>
+        </thead>
+        <tbody>
+          <tr class="county"><td colspan="5">Los Angeles County</td></tr>
+          <tr><td class="no">01</td><td><a href="#job-01">Back on Broadway</a></td><td>Santa Monica</td><td>Caf&eacute;</td><td class="yrs">1982&ndash;2019</td></tr>
+          <tr><td class="no">02</td><td><a href="#job-02">Back on the Beach Cafe</a></td><td>Santa Monica</td><td>Caf&eacute;</td><td class="yrs">2001&ndash;2004</td></tr>
+          <tr><td class="no">03</td><td><a href="#job-03">Lamer Street</a></td><td>Burbank</td><td>To confirm</td><td class="yrs">None found</td></tr>
+          <tr class="county"><td colspan="5">Santa Barbara County</td></tr>
+          <tr><td class="no">04</td><td><a href="#job-04">Cliff Drive</a></td><td>Santa Barbara</td><td>Residence</td><td class="yrs">2010&ndash;2022</td></tr>
+          <tr><td class="no">05</td><td><a href="#job-05">12 East Carrillo</a></td><td>Downtown Santa Barbara</td><td>Landmark conversion</td><td class="yrs">2025</td></tr>
+          <tr><td class="no">06</td><td><a href="#job-06">Franceschi Road</a></td><td>Santa Barbara Riviera</td><td>Residence</td><td class="yrs">2018&ndash;2025</td></tr>
+          <tr><td class="no">07</td><td><a href="#job-07">School House Road</a></td><td>Montecito</td><td>Residence</td><td class="yrs">2002&ndash;2009</td></tr>
+          <tr><td class="no">08</td><td><a href="#job-08">Vista Del Mar Drive</a></td><td>Santa Barbara</td><td>Residence</td><td class="yrs">2021&ndash;2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sheets" aria-label="Jobs">
+
+    <article class="sheet" id="job-01">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Santa Monica &middot; Caf&eacute;</span>
+            <h3>Back on Broadway</h3>
+          </div>
+          <p>A neighborhood caf&eacute; at 2024 Broadway that opened in 1982 in what had been a small, run-down coffee shop. It served for 38 years and hosted a Thanksgiving dinner for local seniors every year. Restaurant service ended on July 26, 2019.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>1982</span><span>Caf&eacute; opens in the former coffee shop<small>Caf&eacute;-era permits are not in the city's online records</small></span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span class="tbd">Scope and year to add</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">01</span></div>
+        <div><span class="data">Location</span><b>2024 Broadway, Santa Monica</b></div>
+        <div><span class="data">Type</span><b>Caf&eacute; build-out</b></div>
+        <div><span class="data">Status</span><b>Closed 2019</b></div>
+      </div>
+    </article>
+
+    <article class="sheet" id="job-02">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Santa Monica &middot; Caf&eacute;</span>
+            <h3>Back on the Beach Cafe</h3>
+          </div>
+          <p>The sister caf&eacute; to Back on Broadway, with tables set on the sand at 445 Pacific Coast Highway. It sits beside the Annenberg Community Beach House and closed briefly in 2008 while that project was built around it.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>2001</span><span>Three commercial permits, May to November<small>P22504 &middot; E27205 &middot; E27389</small></span></li>
+              <li><span>2004</span><span>Commercial permit, finaled<small>04STP0975</small></span></li>
+              <li><span>2008</span><span>Renovation with a new take-out window, reported by the Santa Monica Daily Press</span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span class="tbd">Scope and year to add</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">02</span></div>
+        <div><span class="data">Location</span><b>445 Pacific Coast Hwy, Santa Monica</b></div>
+        <div><span class="data">Type</span><b>Beachfront caf&eacute;</b></div>
+        <div><span class="data">Status</span><b>Listed as open</b></div>
+      </div>
+    </article>
+
+    <article class="sheet" id="job-03">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Burbank &middot; To confirm</span>
+            <h3>Lamer Street</h3>
+          </div>
+          <p>North Lamer Street runs through a Burbank neighborhood of single-family homes, many built around 1939. No public record turned up for number 715, so the address needs checking with her before this sheet can be filled in.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>&ndash;</span><span>Nothing found<small>Listings on the block run 713, then 718</small></span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span class="tbd">Address, scope and year to add</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">03</span></div>
+        <div><span class="data">Location</span><b>N Lamer St, Burbank</b></div>
+        <div><span class="data">Type</span><b>To confirm</b></div>
+        <div><span class="data">Status</span><b>Address unverified</b></div>
+      </div>
+    </article>
+
+    <article class="sheet" id="job-04">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Santa Barbara &middot; Residence</span>
+            <h3>Cliff Drive</h3>
+          </div>
+          <p>A 1954 house on about 1.6 flat acres beside Hope Ranch, with a detached garage and outbuildings. The permit file shows more than a decade of steady work: alterations, an accessory dwelling unit, then an addition.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>2010&ndash;11</span><span>Alterations<small>PLN2010-00114 &middot; BLD2011-01191</small></span></li>
+              <li><span>2018</span><span>Alteration with accessory dwelling unit<small>BLD2018-00779</small></span></li>
+              <li><span>2020</span><span>Residential addition<small>PLN2020-00010 &middot; BLD2020-01989</small></span></li>
+              <li><span>2022</span><span>Fire sprinklers<small>FIR2022-00183</small></span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">04</span></div>
+        <div><span class="data">Location</span><b>Cliff Drive, Santa Barbara</b></div>
+        <div><span class="data">Type</span><b>Alterations, ADU, addition</b></div>
+        <div><span class="data">Size</span><b>2,000 sq ft in 2010</b></div>
+      </div>
+    </article>
+
+    <article class="sheet" id="job-05">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Downtown Santa Barbara &middot; Landmark conversion</span>
+            <h3>12 East Carrillo</h3>
+          </div>
+          <p>Built in 1927 for the Santa Barbara Chamber of Commerce and later home to Hunt's China Shop. The building is a city Structure of Merit, so its Carrillo Street face stays while the interior becomes apartments, with lofts under the barrel-vaulted ceiling. Cearnal Collective is the architect.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>2024</span><span>Planning approval for the conversion<small>PLN2024-00182</small></span></li>
+              <li><span>Feb 2025</span><span>Alteration permit issued<small>BLD2025-00378</small></span></li>
+              <li><span>Apr 2025</span><span>Demolition permit issued<small>BLD2025-01118</small></span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span>Demolition, per her note</span><span class="tbd">Details to add</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">05</span></div>
+        <div><span class="data">Location</span><b>12 E Carrillo St, Santa Barbara</b></div>
+        <div><span class="data">Type</span><b>Demo, office to housing</b></div>
+        <div><span class="data">Built</span><b>1927</b></div>
+      </div>
+    </article>
+
+    <article class="sheet" id="job-06">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Santa Barbara Riviera &middot; Residence</span>
+            <h3>Franceschi Road</h3>
+          </div>
+          <p>A single-level 1961 home on most of an acre high on the Riviera, with mountain views, cathedral ceilings and a garden waterfall. Recent permits cover an alteration, an addition and a new roof.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>2018</span><span>Alteration<small>BLD2018-00445</small></span></li>
+              <li><span>2022</span><span>Residential addition<small>BLD2022-00732</small></span></li>
+              <li><span>2025</span><span>Reroof and electrical<small>BLD2025-02799 &middot; BLD2025-03053</small></span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">06</span></div>
+        <div><span class="data">Location</span><b>Franceschi Road, Santa Barbara</b></div>
+        <div><span class="data">Type</span><b>Alteration, addition</b></div>
+        <div><span class="data">Lot</span><b>0.91 acre</b></div>
+      </div>
+    </article>
+
+    <article class="sheet" id="job-07">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Montecito &middot; Residence</span>
+            <h3>School House Road</h3>
+          </div>
+          <p>A large Montecito house on about an acre and a half, listed as dating to 1915. The 2002 permits describe a near-total rework: interior demolition, a remodel of almost the whole house, a new garage with a workshop above it, and a pool.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>2002</span><span>Interior demolition<small>02EXE-00068</small></span></li>
+              <li><span>2002</span><span>354 sq ft addition, 4,714 sq ft remodel, 462 sq ft porch<small>02BDP-01551</small></span></li>
+              <li><span>2002</span><span>New 704 sq ft garage with an 804 sq ft workshop above<small>02BDP-01553</small></span></li>
+              <li><span>2002</span><span>Swimming pool, 30 by 15 ft<small>02BDP-01812</small></span></li>
+              <li><span>2005</span><span>Tile deck rebuilt, seven doors replaced<small>05BDP-02321</small></span></li>
+              <li><span>2009</span><span>540 sq ft detached storage building<small>09BDP-00290</small></span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">07</span></div>
+        <div><span class="data">Location</span><b>School House Road, Montecito</b></div>
+        <div><span class="data">Type</span><b>Whole-house remodel</b></div>
+        <div><span class="data">Remodel</span><b>4,714 sq ft</b></div>
+      </div>
+    </article>
+
+    <article class="sheet" id="job-08">
+      <div class="sheet-body">
+        <div class="photo"><span class="tbd">Photo to add</span></div>
+        <div class="text">
+          <div class="head">
+            <span class="data">Santa Barbara &middot; Residence</span>
+            <h3>Vista Del Mar Drive</h3>
+          </div>
+          <p>A compact 1956 house of 1,257 square feet near Arroyo Burro Beach, with a deck that looks toward Elings Park. A 2024 listing describes a full interior renovation: kitchen, baths, heating and cooling, flooring, windows and doors.</p>
+          <div class="record">
+            <span class="data">Work on record</span>
+            <ul>
+              <li><span>2021</span><span>Site work<small>BLD2021-00130</small></span></li>
+              <li><span>2024</span><span>Interior renovation, per the sale listing<small>No permit number found</small></span></li>
+              <li><span>2024</span><span>Reroof<small>BLD2024-03144</small></span></li>
+              <li><span>2025</span><span>Seismic retrofit<small>BLD2025-02600</small></span></li>
+            </ul>
+          </div>
+          <div class="hers"><span class="data">Her part</span><span class="tbd">Which phases were hers</span></div>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><span class="data">Job</span><span class="big">08</span></div>
+        <div><span class="data">Location</span><b>Vista Del Mar Drive, Santa Barbara</b></div>
+        <div><span class="data">Type</span><b>Renovation, retrofit</b></div>
+        <div><span class="data">Size</span><b>1,257 sq ft</b></div>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="closing">
+    <h2>Get in touch</h2>
+    <div class="contact">
+      <div><span class="data">Contractor</span><span>Ann Burgard Building</span></div>
+      <div><span class="data">License</span><span>CSLB 708333, B General Building. Current and active through June 2027.</span></div>
+      <div><span class="data">Contact</span><a href="tel:+18057052729">(805) 705-2729</a><span class="tbd">Email to add</span></div>
+    </div>
+    <p class="sources">Permit history from the City of Santa Barbara, County of Santa Barbara and City of Santa Monica public permit portals, checked December 2026. License details from the Contractors State License Board. Building and caf&eacute; history from the Santa Monica Daily Press, the Santa Barbara Independent, Siteline and public sale listings. House numbers are left off private homes.</p>
+  </footer>
+
+</div>
+</body>
+</html>
