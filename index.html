@@ -11,7 +11,7 @@
 <style>
 :root {
   /* Layout idea: a drawing set. Sheet index up front, then one bordered sheet per job,
-     each closed by a title-block strip. Light theme is drafting vellum, dark theme is a blueprint. */
+     each closed by a title-block strip, on drafting-vellum paper with dark ink. */
   --paper: #e9ede8;
   --sheet: #f6f8f3;
   --ink: #16222e;
@@ -21,27 +21,8 @@
   --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Single theme by choice: the page always renders light, whatever the visitor's system setting. */
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0d2440;
-    --sheet: #113052;
-    --ink: #e7eff7;
-    --muted: #a3b8cd;
-    --line: #37587d;
-    --chalk: #8fc4ff;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0d2440;
-  --sheet: #113052;
-  --ink: #e7eff7;
-  --muted: #a3b8cd;
-  --line: #37587d;
-  --chalk: #8fc4ff;
-  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
