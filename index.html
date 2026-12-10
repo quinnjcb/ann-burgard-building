@@ -501,12 +501,9 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid curren
       <a class="tel" href="tel:+18057052729">(805) 705-2729</a>
       <p class="where">Based in Santa Barbara, California. Call or send a few lines about the project and Ann will get back to you.</p>
     </div>
-    <!-- Netlify reads this form when the site is deployed (name, data-netlify) and collects what visitors send.
-         Turn on "form detection" and an email notification in the Netlify dashboard. -->
-    <form id="form" name="enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="enquiry">
-      <input type="hidden" name="subject" value="Website enquiry, Ann Burgard Building">
-      <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <!-- This form does not post anywhere: the script at the bottom of the page turns it into an email
+         to Ann, opened in the visitor's own email app with the message already filled in. -->
+    <form id="form" name="enquiry" novalidate>
       <div class="two">
         <div class="field"><label class="label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label class="label" for="f-reach">Phone or email</label><input id="f-reach" name="reach" required></div>
@@ -514,7 +511,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid curren
       <div class="field"><label class="label" for="f-type">Type of project</label>
         <select id="f-type" name="type"><option>Remodel</option><option>Addition</option><option>ADU</option><option>Finish carpentry</option><option>Fire or water damage</option><option>Commercial</option><option>Something else</option></select></div>
       <div class="field"><label class="label" for="f-msg">A few lines about it</label><textarea id="f-msg" name="msg" rows="3" required></textarea></div>
-      <button class="btn send" type="submit">Send</button>
+      <button class="btn send" type="submit">Send by email</button>
       <p class="form-note" id="note" role="status"></p>
     </form>
   </div>
@@ -857,38 +854,26 @@ layout();cur=target=reduce?STILL:measure();paint();bar();lower();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();lastU=-1;paint()});
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* --- contact form: sends through Netlify Forms (the site must be hosted on Netlify).
-       If that fails, or the site is hosted somewhere else, the visitor is offered an email with the
-       message already filled in. To change that fallback address, edit the next line.
-       Hosting somewhere other than Netlify? Set VIA_NETLIFY to false. --- */
-var MAIL_TO=['acbbuilder','gmail.com'].join('@'),VIA_NETLIFY=true;
-var form=document.getElementById('form'),note=document.getElementById('note'),sendBtn=form.querySelector('.send');
+/* --- contact form: opens the visitor's email app with the message already filled in, addressed to Ann.
+       To change where it goes, edit the next line. --- */
+var MAIL_TO=['acbbuilder','gmail.com'].join('@');
+var form=document.getElementById('form'),note=document.getElementById('note');
 function mailUrl(f){
   var el=f.elements,name=el['name'].value.trim(),reach=el['reach'].value.trim(),type=el['type'].value,msg=el['msg'].value.trim();
   var body='Name: '+name+'\r\nReach me at: '+reach+'\r\nType of project: '+type+'\r\n\r\n'+msg+'\r\n';
   return 'mailto:'+MAIL_TO+'?subject='+encodeURIComponent('Project enquiry: '+type+' ('+name+')')+'&body='+encodeURIComponent(body);
 }
-function offerEmail(){
-  note.textContent='';
-  var a=document.createElement('a');a.href=mailUrl(form);a.textContent='Send it by email instead';
-  note.appendChild(document.createTextNode('The message could not be sent from this page. '));
-  note.appendChild(a);
-  note.appendChild(document.createTextNode(', or call (805) 705-2729.'));
-}
-function busy(on){sendBtn.disabled=on;sendBtn.textContent=on?'Sending':'Send'}
 form.addEventListener('submit',function(e){
   e.preventDefault();
-  if(sendBtn.disabled)return;
   var missing=[form.elements['name'],form.elements['reach'],form.elements['msg']].filter(function(el){var bad=!el.value.trim();el.setAttribute('aria-invalid',String(bad));return bad});
   if(missing.length){note.textContent='Please add your name, a way to reach you and a few lines about the project.';missing[0].focus();return}
-  if(!VIA_NETLIFY||!window.fetch||!window.URLSearchParams){offerEmail();return}
-  busy(true);note.textContent='';
-  var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},12000);
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString(),signal:ctl?ctl.signal:undefined})
-    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);
-      form.reset();note.textContent='Thank you. Your message was sent, and Ann will get back to you.'})
-    .catch(offerEmail)
-    .then(function(){clearTimeout(timer);busy(false)});
+  var url=mailUrl(form);
+  note.textContent='';
+  var a=document.createElement('a');a.href=url;a.textContent=MAIL_TO;
+  note.appendChild(document.createTextNode('Your email app should open with the message ready to send. If it does not, write to '));
+  note.appendChild(a);
+  note.appendChild(document.createTextNode(' or call (805) 705-2729.'));
+  window.location.href=url;
 });
 form.addEventListener('input',function(e){if(e.target.value.trim())e.target.setAttribute('aria-invalid','false')});
 })();
