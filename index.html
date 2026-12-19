@@ -221,7 +221,10 @@ img,svg{display:block}
 .f2{grid-column:8/13;margin-top:clamp(60px,12vw,190px)}.f2 .frame{aspect-ratio:4/5}
 .f3{grid-column:3/11;margin-top:clamp(10px,3vw,50px)}.f3 .frame{aspect-ratio:16/9}
 .jobs{list-style:none;margin-top:clamp(70px,11vh,130px);border-bottom:1px solid var(--rule)}
-.jobs li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1fr);align-items:baseline;gap:6px 28px;padding:clamp(18px,2.6vh,28px) 0;border-top:1px solid var(--rule)}
+.jobs li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:6px 28px;padding:clamp(18px,2.6vh,28px) 0;border-top:1px solid var(--rule)}
+/* Trim the space above each column's first line so the tops of the capitals share one line */
+.jobs .where,.jobs h3,.jobs p{text-box:trim-start cap alphabetic}
+@supports not (text-box:trim-start cap alphabetic){.jobs .where{margin-top:-.314em}.jobs h3{margin-top:-.193em}.jobs p{margin-top:-.414em}}
 .jobs .where{font:500 11.5px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .jobs h3{font:400 clamp(24px,2.6vw,38px)/1.08 var(--display);letter-spacing:-.006em}
 .jobs p{font-size:15px;color:var(--mute);max-width:420px;justify-self:end;width:100%}
