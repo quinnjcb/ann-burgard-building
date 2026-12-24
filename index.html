@@ -33,8 +33,10 @@
   --rule:rgba(12,12,12,.16);
   --rule-inv:rgba(255,255,255,.22);
   --mute-dark:#b9b9b9;
-  --gut:clamp(20px,5.6vw,88px);
-  --sec:clamp(88px,14vh,160px);            /* space above and below every section */
+  --gut:max(clamp(20px,5.6vw,88px),(100vw - 1600px)/2);   /* side margin; past 1776px it grows so the content stops at 1600px */
+  --sec:clamp(72px,7vw + 28px,144px);      /* space above and below every section */
+  --gap:clamp(32px,6vw,96px);              /* between the two main columns */
+  --aside:calc((100vw - 2*var(--gut))*.38); /* the narrow column: same width, so same edge, in every section */
   --out:cubic-bezier(.23,1,.32,1);         /* quintic ease-out: arrivals */
   --inout:cubic-bezier(.86,0,.07,1);       /* quintic ease-in-out: things that travel */
   --display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;
@@ -46,6 +48,8 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img,svg{display:block}
+h1,h2,h3,dd{text-wrap:balance}
+p{text-wrap:pretty}
 .label{font:500 14px/1.3 var(--sans)}
 
 /* ---------- header ---------- */
@@ -165,12 +169,12 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 .svc{padding:clamp(24px,5vh,56px) var(--gut) var(--sec);overflow:hidden}
 .rows{list-style:none;border-bottom:1px solid var(--rule-inv)}
 .rows li{border-top:1px solid var(--rule-inv)}
-.rows a{position:relative;display:grid;grid-template-columns:132px minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:0 32px;
+.rows a{position:relative;display:grid;grid-template-columns:108px minmax(0,1fr) var(--aside);align-items:center;gap:0 28px;
   padding:clamp(20px,2.8vh,28px) 0;text-decoration:none;transition:color .2s var(--out)}
 .rows a::before{content:"";position:absolute;inset:0 calc(var(--gut)*-1);background:#fff;transform:scaleX(0);transform-origin:100% 0;transition:transform .5s var(--out)}
 .rows a>*{position:relative}
 .rows h3{font:400 clamp(30px,4vw,60px)/1.04 var(--display);letter-spacing:-.008em}
-.rows p{color:var(--mute-dark);font-size:16px;max-width:420px;justify-self:end;width:100%;transition:color .2s var(--out)}
+.rows p{color:var(--mute-dark);font-size:16px;max-width:420px;transition:color .2s var(--out)}
 /* one small drawing per service; .mv is the piece that gets built */
 .glyph{width:108px;height:72px;overflow:visible}
 .glyph path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:miter}
@@ -190,9 +194,10 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 
 /* ---------- process: a timeline drawn like the dimension strings on the house ---------- */
 .how{padding:var(--sec) var(--gut) 0}
-.how-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:clamp(48px,8vh,92px)}
+.how-head,.work-head{display:grid;grid-template-columns:minmax(0,1fr) var(--aside);align-items:end;gap:20px 28px}
+.how-head{margin-bottom:clamp(44px,5vw,80px)}
 .how-head h2{font:400 clamp(40px,6vw,96px)/.98 var(--display);letter-spacing:-.012em}
-.how-head>p{max-width:360px;font-size:16px;color:var(--mute)}
+.how-head>p{max-width:380px;font-size:16px;color:var(--mute)}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;--p:1}
 .steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:0 0;transform:scaleX(var(--p))}
 .steps li{position:relative;padding:34px 28px 0 0;transition:opacity .2s linear,transform .5s var(--out)}
@@ -205,7 +210,7 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 @media(max-width:1180px){
   .steps{grid-template-columns:1fr;padding-left:30px}
   .steps::before{right:auto;bottom:0;width:1px;height:auto;transform:scaleY(var(--p))}
-  .steps li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 36px;align-items:baseline;padding:0 0 44px}
+  .steps li{display:grid;grid-template-columns:calc(var(--aside) - 30px) minmax(0,1fr);gap:0 var(--gap);align-items:baseline;padding:0 0 44px}
   .steps li:last-child{padding-bottom:6px}
   .steps li::before{left:-30px;top:-4px}
   .steps .n{grid-column:1/-1;margin-bottom:14px}
@@ -219,7 +224,7 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 }
 
 /* ---------- about ---------- */
-.about{padding:var(--sec) var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:start}
+.about{padding:var(--sec) var(--gut);display:grid;grid-template-columns:var(--aside) minmax(0,1fr);gap:var(--gap);align-items:start}
 /* .frame holds a photo: <div class="frame"><img ...></div>, shown in black and white */
 .frame{position:relative;overflow:hidden}
 .frame img{display:block;width:100%;height:auto;filter:grayscale(1)}
@@ -228,23 +233,17 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 .wall path{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .wall .pn{fill:var(--paper)}
 .wall .lt{opacity:.5}
-.wall circle{fill:var(--paper);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.wall text{font:500 13px var(--sans);fill:var(--ink);text-anchor:middle}
-.wall figcaption{margin-top:16px;padding-top:16px;border-top:1px solid var(--ink);font-size:15px}
-.wall figcaption b{font-weight:500}
-.wall ol{list-style:none;counter-reset:k;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:8px;color:var(--mute)}
-.wall li{counter-increment:k;display:flex;gap:10px}
-.wall li::before{content:counter(k);color:var(--ink);font-weight:500}
 .lede{font:400 clamp(26px,3.05vw,46px)/1.2 var(--display);letter-spacing:-.006em}
 .lede .w{opacity:.3;transition:opacity .25s linear}
 .lede .w.lit{opacity:1}
 .about .body{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;font:400 17px/1.65 var(--serif);color:#2c2c2c}
 .sig{margin-top:44px;padding-top:18px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:16px;font-size:15px}
 .sig b{font-weight:500}
+@media(max-width:1180px){.about .body{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- credentials ---------- */
 .creds{padding:0 var(--gut) var(--sec)}
-.creds dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.creds dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--aside);border-top:1px solid var(--ink)}
 .creds div{padding:22px 24px 30px 0;border-bottom:1px solid var(--rule)}
 .creds dt{color:var(--mute);font:500 14px/1.3 var(--sans);margin-bottom:10px}
 .creds dd{font:400 clamp(21px,1.9vw,27px)/1.2 var(--display)}
@@ -252,7 +251,7 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 
 /* ---------- community ---------- */
 .brigade{padding:var(--sec) 0;margin-bottom:var(--sec)}
-.brigade-grid{padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,110px);align-items:start}
+.brigade-grid{padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr) var(--aside);gap:var(--gap);align-items:start}
 .brigade h2{color:var(--mute-dark);font:500 16px/1.4 var(--sans);margin-bottom:24px}
 .dark .lede .w{opacity:.4}
 .dark .lede .w.lit{opacity:1}
@@ -262,20 +261,20 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 .brigade blockquote footer{margin-top:12px;font-size:15px;color:var(--mute-dark)}
 .brigade .btn{margin-top:32px}
 /* the skid steer drives along the line that heads the facts below it */
-.dig{display:block;width:100%;height:clamp(170px,21vw,290px);margin-top:clamp(24px,5vh,56px);overflow:hidden}
+.dig{display:block;width:100%;height:clamp(170px,21vw,290px);margin-top:clamp(24px,3.5vw,56px);overflow:hidden}
 .dig path,.dig circle{fill:var(--ink);stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .dig .o{fill:none}
 .dig .lt{fill:none;stroke-width:1;opacity:.6}
-.facts{margin:0 var(--gut);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts{margin:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--aside)}
 .facts div{padding:22px 24px 0 0}
-.facts dt{color:var(--mute-inv);font:500 14px/1.3 var(--sans);margin-bottom:10px}
+.facts dt{white-space:nowrap;color:var(--mute-inv);font:500 14px/1.3 var(--sans);margin-bottom:10px}
 .facts dd{font:400 clamp(21px,1.9vw,27px)/1.2 var(--display)}
 
 /* ---------- work ---------- */
 .work{padding:0 var(--gut) var(--sec)}
-.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vh,56px)}
+.work-head{margin-bottom:clamp(32px,4vw,56px)}
 .work-head h2{font:400 clamp(40px,6vw,96px)/.98 var(--display);letter-spacing:-.012em}
-.work-head p{max-width:340px;font-size:16px;color:var(--mute)}
+.work-head p{max-width:380px;font-size:16px;color:var(--mute)}
 .lead figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:15px}
 .lead figcaption em{font:italic 400 17px/1.4 var(--serif)}
 .lead figcaption span{color:var(--mute);white-space:nowrap}
@@ -288,24 +287,26 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 .place{padding:0 var(--gut) var(--sec)}
 .place .frame img{aspect-ratio:16/7;object-fit:cover;object-position:80% 50%}
 @media(max-width:860px){.place .frame img{aspect-ratio:4/3}.place figcaption{flex-wrap:wrap;gap:4px 16px}}
-.jobs{list-style:none;margin-top:clamp(56px,9vh,96px);border-bottom:1px solid var(--rule)}
-.jobs li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:6px 28px;padding:clamp(18px,2.6vh,28px) 0;border-top:1px solid var(--rule)}
+.jobs{list-style:none;margin-top:clamp(48px,6vw,88px);border-bottom:1px solid var(--rule)}
+.jobs li{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) var(--aside);align-items:start;gap:6px 28px;padding:clamp(20px,2vw,28px) 0;border-top:1px solid var(--rule)}
 /* Trim the space above each column's first line so the tops of the capitals share one line */
 .jobs .where,.jobs h3,.jobs p{text-box:trim-start cap alphabetic}
 @supports not (text-box:trim-start cap alphabetic){.jobs .where{margin-top:-.314em}.jobs h3{margin-top:-.193em}.jobs p{margin-top:-.414em}}
 .jobs .where{font:500 15px/1.35 var(--sans);color:var(--mute)}
 .jobs h3{font:400 clamp(24px,2.6vw,38px)/1.08 var(--display);letter-spacing:-.006em}
-.jobs p{font-size:16px;color:var(--mute);max-width:420px;justify-self:end;width:100%}
-@media (max-width:860px){.jobs li{grid-template-columns:minmax(0,1fr)}.jobs p{justify-self:start}.jobs li{row-gap:12px}}
+.jobs p{font-size:16px;color:var(--mute);max-width:420px}
+/* tablets: place and name on the left, description beside them; phones: one column */
+@media(max-width:860px){.jobs li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;row-gap:12px}.jobs p{grid-column:2;grid-row:1/3}}
+@media(max-width:640px){.jobs li{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.jobs p{grid-column:1;grid-row:auto}}
 
 /* ---------- contact ---------- */
-.contact{padding:var(--sec) var(--gut) 0;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
-.contact-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,120px);padding-bottom:clamp(80px,12vh,150px)}
+.contact{padding:var(--sec) var(--gut) 0}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--aside);gap:var(--gap);padding-bottom:var(--sec)}
 .contact h2{font:400 clamp(44px,6.4vw,104px)/.98 var(--display);letter-spacing:-.012em}
-.contact .tel{display:inline-block;margin-top:clamp(30px,5vh,56px);font:400 clamp(30px,3.6vw,54px)/1 var(--display);text-decoration:none;border-bottom:1px solid #fff;padding-bottom:8px}
+.contact .tel{display:inline-block;margin-top:clamp(28px,3.5vw,52px);font:400 clamp(30px,3.6vw,54px)/1 var(--display);text-decoration:none;border-bottom:1px solid #fff;padding-bottom:8px}
 .contact .where{margin-top:24px;color:var(--mute-dark);font-size:16px;max-width:340px}
 /* a little house that goes up as the form is filled in */
-.build{width:min(300px,72vw);height:auto;margin-top:clamp(32px,6vh,64px);overflow:visible}
+.build{width:min(300px,72vw);height:auto;margin-top:clamp(32px,4vw,60px);overflow:visible}
 .build path{fill:none;stroke:#fff;stroke-width:1.5;stroke-linejoin:miter}
 .build .plan{stroke-dasharray:4 4;opacity:.55;transition:opacity .4s linear}
 .build .s{stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden;transition:stroke-dashoffset .9s var(--inout),visibility 0s .9s}
@@ -323,10 +324,11 @@ form{display:grid;gap:24px}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
 .field [aria-invalid="true"]{border-color:#fff;border-left-width:6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(min-width:861px) and (max-width:1100px){.two{grid-template-columns:1fr}}
 .send{justify-self:start}
 .form-note a{color:#fff}
 .form-note{font-size:15px;line-height:1.5;color:#d0d0d0;min-height:20px;max-width:440px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding:22px 0 26px;border-top:1px solid var(--rule-inv);font-size:14px;color:var(--mute-dark)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;padding:22px 0 26px;border-top:1px solid var(--rule-inv);font-size:14px;color:var(--mute-dark)}
 
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
@@ -346,21 +348,22 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   .tape text,.cue{display:none}
   #elev{--k:.6;--tk:.82}
   .rows a{grid-template-columns:72px minmax(0,1fr);gap:8px 20px;align-items:start}
-  .rows p{grid-column:2;justify-self:start}
+  .rows p{grid-column:2}
   .glyph{width:66px;height:44px;margin-top:2px;grid-row:1/3}
-  .about{grid-template-columns:1fr}
-  .wall{position:relative;top:0;max-width:440px;order:2}
-  .about .body{grid-template-columns:1fr}
-  .brigade-grid{grid-template-columns:1fr}
-  .facts{grid-template-columns:1fr}
-  .facts div{padding-bottom:6px}
+  .brigade-grid{grid-template-columns:minmax(0,1fr)}
+  .brigade .body{grid-template-columns:1fr 1fr;gap:24px 36px}
   .creds dl{grid-template-columns:1fr 1fr}
   .contact-grid{grid-template-columns:minmax(0,1fr);gap:0}
   .contact-grid>div{display:contents}
   .contact .tel{justify-self:start}
   .contact-grid form{margin-top:40px}
   .build{order:3;margin-top:48px}
-  .two{grid-template-columns:1fr}
+}
+/* phones: one column throughout */
+@media(max-width:640px){
+  .how-head,.work-head,.about,.facts,.brigade .body,.two{grid-template-columns:minmax(0,1fr)}
+  .wall{position:relative;top:0;max-width:400px;order:2}
+  .facts div{padding-bottom:6px}
 }
 @media(max-width:400px){
   .top{gap:12px}
@@ -503,10 +506,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   <!-- For a portrait of Ann, replace this whole <figure> with:
        <div class="frame"><img src="images/ann.jpg" alt="Ann Burgard" width="800" height="1000" loading="lazy"></div> -->
   <figure class="wall" id="wall">
-    <svg viewBox="0 0 420 420" role="img" aria-label="Cutaway drawing of a stucco wall, its layers closing up one behind the other"></svg>
-    <figcaption><b>A stucco wall, from the framing out</b>
-      <ol><li>2x6 studs, 16&Prime; on center</li><li>Plywood sheathing</li><li>Two layers of building paper</li><li>Wire lath</li><li>Three coats of stucco</li></ol>
-    </figcaption>
+    <svg viewBox="0 8 356 334" role="img" aria-label="Cutaway drawing of a stucco wall, its layers closing up one behind the other"></svg>
   </figure>
   <div>
     <p class="lede" id="lede">Ann Burgard started out in Los Angeles, building sets for film and television. In 1995 she got her contractor's license and opened her own company. She's been building houses ever since.</p>
@@ -564,7 +564,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   <!-- To add another photo, copy this <figure> and change the file name, sizes and caption. Photos show in
        black and white; delete "filter:grayscale(1)" in the CSS to show them in color. -->
   <figure class="lead" id="lead">
-    <div class="frame"><img src="images/back-on-the-beach-cafe.webp" srcset="images/back-on-the-beach-cafe-900.webp 900w, images/back-on-the-beach-cafe.webp 2000w" sizes="90vw" width="2000" height="1046" alt="Back on the Beach Cafe in Santa Monica, with diners at tables under striped umbrellas on the sand" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="images/back-on-the-beach-cafe.webp" srcset="images/back-on-the-beach-cafe-900.webp 900w, images/back-on-the-beach-cafe.webp 2000w" sizes="(min-width:1776px) 1600px, 90vw" width="2000" height="1046" alt="Back on the Beach Cafe in Santa Monica, with diners at tables under striped umbrellas on the sand" loading="lazy" decoding="async"></div>
     <figcaption><em>Back on the Beach Cafe</em><span>Santa Monica</span></figcaption>
   </figure>
   <ul class="jobs">
@@ -581,7 +581,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <!-- Aerial: USGS / USDA NAIP Plus, The National Map (public domain) -->
 <section class="place" aria-label="Santa Barbara from the air">
   <figure class="lead">
-    <div class="frame"><img src="images/santa-barbara-waterfront.webp" srcset="images/santa-barbara-waterfront-1200.webp 1200w, images/santa-barbara-waterfront.webp 2000w" sizes="(max-width:860px) 200vw, 90vw" width="2000" height="875" alt="Aerial view of the Santa Barbara waterfront, with the harbor, West Beach and Stearns Wharf" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="images/santa-barbara-waterfront.webp" srcset="images/santa-barbara-waterfront-1200.webp 1200w, images/santa-barbara-waterfront.webp 2000w" sizes="(max-width:860px) 200vw, (min-width:1776px) 1600px, 90vw" width="2000" height="875" alt="Aerial view of the Santa Barbara waterfront, with the harbor, West Beach and Stearns Wharf" loading="lazy" decoding="async"></div>
     <figcaption><em>The Santa Barbara waterfront</em><span>Aerial: USGS</span></figcaption>
   </figure>
 </section>
@@ -784,7 +784,7 @@ function textBoxes(){
 /* the top edge of the house only rises from the eave (x=232) to the ridge, so testing each line's right end is enough */
 function clearOf(boxes,sc,gpx,bx1){
   for(var i=0;i<boxes.length;i++){
-    var xu=bx1-(.972*W-(boxes[i].r+14))/sc;if(xu<232)continue;
+    var xu=bx1-(W-hero.offsetLeft-(boxes[i].r+14))/sc;if(xu<232)continue;
     var yu=xu<440?rakeT(xu):xu<1042?366:308;
     if(gpx-(720-yu)*sc<boxes[i].b+12)return false;
   }
@@ -794,17 +794,17 @@ function layout(){
   W=stage.clientWidth;H=stage.clientHeight;var asp=W/H;small=mqSmall.matches;desk=!small&&asp>1.05;
   var side=small&&asp>1.3&&H<520;                      /* a phone turned sideways */
   document.documentElement.classList.toggle('side',side);
-  var bx0=215,bx1=1525,left,top,capH=0;
+  var bx0=215,bx1=1525,left,top,capH=0,gut=hero.offsetLeft,C=W-2*gut,rf=1-gut/W;   /* the house keeps to the page margins */
   caps.forEach(function(c){capH=Math.max(capH,c.offsetHeight)});
   if(desk||side){
-    var gy=.77;w0=Math.max((bx1-bx0)/.72,412*asp/.5);
+    var gy=.77;w0=Math.max((bx1-bx0)/(.81*C/W),412*asp/.5);
     if(side){var tr=hero.offsetLeft+Math.max(heroP.offsetWidth,capsEl.offsetWidth)+18;   /* keep the house clear of the text column */
-      w0=Math.max(w0,(bx1-bx0)*W/Math.max(80,.972*W-tr));gy=.8}
+      w0=Math.max(w0,(bx1-bx0)*W/Math.max(80,rf*W-tr));gy=.8}
     var boxes=textBoxes(),n=0;                       /* shrink until the outline stays clear of the name and tagline */
     while(n++<40&&!clearOf(boxes,W/w0,gy*H,bx1))w0*=1.025;
-    left=bx1-.972*w0;top=GY-gy*(w0/asp);capsEl.style.top='';
+    left=bx1-rf*w0;top=GY-gy*(w0/asp);capsEl.style.top='';
   }else{ /* stacked: name, then the house, then the captions, sized to whatever height is left */
-    var hb=hero.offsetTop+hero.offsetHeight,fit=W*.97/(bx1-bx0),sc=Math.max(.2,Math.min(fit,(H-hb-84-capH-SKIP)/508));
+    var hb=hero.offsetTop+hero.offsetHeight,fit=C/(bx1-bx0),sc=Math.max(.2,Math.min(fit,(H-hb-84-capH-SKIP)/508));
     var gpx=hb+36+412*sc,ct=gpx+96*sc+(small?14:26);
     if(ct+capH+6+SKIP>H){ /* too short to stack all three: the captions take the name's place instead */
       sc=Math.max(.14,Math.min(fit,(H-hb-56-SKIP)/508));gpx=hb+36+412*sc;ct=hero.offsetTop}
@@ -864,9 +864,10 @@ istag([P(rDet,tile,'l'),P(rDet,hware,'m'),P(rDet,objs,'m')],.62,.90,.6);
 function layoutRoom(){
   /* the drawing always sits below the "What we build" heading and inside the screen */
   var ib=inside.offsetTop+inside.offsetHeight+(small?28:40),tall=small&&W/H<=1.05;
-  rs=tall?Math.min(W*.96/250,H*.4/270):Math.min(W*.9/860,H*.5/270);
+  rs=tall?Math.min(W*.96/250,H*.4/270):Math.min((W-2*inside.offsetLeft)/842,H*.5/270);
   rs=Math.max(.1,Math.min(rs,(.93*H-ib)/270));
-  var vis=W/rs;rcx=vis>=860?415:395;rcx2=vis>=860?415:Math.max(395,830-vis/2);   /* on narrow screens the view then walks along the counter */
+  /* it ends up in line with the page margin: the left one, or on narrow screens, where the view walks along the counter, the right one */
+  var half=(W/2-inside.offsetLeft)/rs;rcx=W/rs>=860?415:395;rcx2=2*half>=841?half:Math.max(395,842-half);
   rceil=ib+Math.max(0,.93*H-ib-270*rs)*.3;
   lastRU=-1;
 }
@@ -969,13 +970,12 @@ if(!reduce&&'IntersectionObserver' in window){
 var wallSvg=document.querySelector('#wall svg');
 var LAYERS=[{b:0,t:22},{b:60,t:2},{b:112,t:1},{b:160,t:1.6},{b:206,t:3.5}],WL=256,WH=190;
 function drawWall(p){
-  var gap=(1-p)*30,ox=14+p*62,oy=334+p*22,out='',x=0;
+  var gap=(1-p)*30,ox=1,oy=328,out='',x=0;
   function pt(b,x,z){return (ox+.866*(b+x)).toFixed(1)+','+(oy-.5*b+.5*x-z).toFixed(1)}
   function poly(c,a){return '<path class="'+c+'" d="M'+a.join('L')+'Z"/>'}
   function box(b0,b1,x0,x1,z0,z1){return poly('pn',[pt(b0,x0,z1),pt(b1,x0,z1),pt(b1,x1,z1),pt(b0,x1,z1)])+
     poly('pn',[pt(b0,x0,z0),pt(b0,x1,z0),pt(b0,x1,z1),pt(b0,x0,z1)])+poly('pn',[pt(b0,x1,z0),pt(b1,x1,z0),pt(b1,x1,z1),pt(b0,x1,z1)])}
   function seg(b0,z0,b1,z1,x){return 'M'+pt(b0,x,z0)+'L'+pt(b1,x,z1)}
-  var marks='';
   LAYERS.forEach(function(L,i){
     var x0=x+gap*i,x1=x0+L.t,d='',b,z;
     if(!i){                                              /* sill plate, studs at 16 inches, double top plate */
@@ -990,11 +990,9 @@ function drawWall(p){
       if(i===4)for(var n=0;n<70;n++){b=L.b+4+(n*37%43);z=5+(n*61%180);d+=seg(b,z,b+2.4,z+(n%2?1.4:-1),x1)}
       out+='<path class="lt" d="'+d+'"/>';
     }
-    var c2=pt(i?L.b+24:35,x1,i?150-24*i:150).split(',');
-    marks+='<circle cx="'+c2[0]+'" cy="'+c2[1]+'" r="11"/><text x="'+c2[0]+'" y="'+(+c2[1]+4.6)+'">'+(i+1)+'</text>';
     x+=L.t;
   });
-  wallSvg.innerHTML=out+marks;
+  wallSvg.innerHTML=out;
 }
 
 /* --- the skid steer. Ground is y=0, it faces right, 72 units = 1 metre --- */
