@@ -68,11 +68,13 @@ p{text-wrap:pretty}
 .brand{display:flex;align-items:center;gap:12px;font:400 19px/1 var(--serif);white-space:nowrap;padding:2px 0}
 .brand svg{flex:none;width:40px;height:40px}
 .top nav{display:flex;gap:32px}
-.top nav a,.link{position:relative;font:500 15px/1 var(--sans);padding:14px 0;text-decoration:none}
-.top nav a::after,.link::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 0;transition:transform .5s var(--out)}
+.top .login{margin-right:20px;white-space:nowrap}
+@media(max-width:1000px){.top nav{gap:20px}.top .login{margin-right:10px}}
+.top nav a,.top .login,.link{position:relative;font:500 15px/1 var(--sans);padding:14px 0;text-decoration:none}
+.top nav a::after,.top .login::after,.link::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 0;transition:transform .5s var(--out)}
 .link::after{transform:none}
 @media(hover:hover){
-  .top nav a:hover::after{transform:none;transform-origin:0 0}
+  .top :is(nav a,.login):hover::after{transform:none;transform-origin:0 0}
   .link:hover::after{transform:scaleX(0)}
 }
 
@@ -337,7 +339,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 
 /* ---------- small screens ---------- */
 @media(max-width:860px){
-  .top nav{display:none}
+  .top nav,.top .login{display:none}   /* both are inside the menu */
   .top .full{display:none}
   .top .short,.top .menu-btn{display:inline-block}
   .top{padding-top:12px;padding-bottom:12px}
@@ -419,6 +421,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     <a href="#contact">Contact</a>
   </nav>
   <div class="top-end">
+    <a class="login" href="https://contractor-portal-lovat.vercel.app/">Client login</a>
     <a class="btn fill" href="tel:+18057052729" aria-label="Call (805) 705-2729"><span class="full">(805) 705-2729</span><span class="short">Call</span></a>
     <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
@@ -432,6 +435,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     <a href="#contact">Contact</a>
   </nav>
   <div class="menu-foot">
+    <a href="https://contractor-portal-lovat.vercel.app/">Client login</a>
     <a href="tel:+18057052729">(805) 705-2729</a>
     <span>Santa Barbara, California &middot; CA Lic. #708333</span>
   </div>
@@ -629,6 +633,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     <img src="images/abbf-logo-white.svg" alt="Ann Burgard Building &amp; Finishing" width="112" height="141" loading="lazy">
     <span>CA Contractor's License #708333</span>
     <span>Santa Barbara, California</span>
+    <a href="https://contractor-portal-lovat.vercel.app/">Client login</a>
     <span>&copy; <span id="yr">2026</span></span>
   </footer>
 </section>
