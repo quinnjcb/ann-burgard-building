@@ -284,6 +284,10 @@ html:not(.js) :is(.caps,.inside,.cue,.tape,.skip){display:none}
 .js .lead .frame img{transform:scale(1.08);transition:transform 1.6s var(--out)}
 .js .lead.on .frame{clip-path:inset(0)}
 .js .lead.on .frame img{transform:none}
+/* aerial of the Santa Barbara waterfront, between the work and contact sections */
+.place{padding:0 var(--gut) var(--sec)}
+.place .frame img{aspect-ratio:16/7;object-fit:cover;object-position:80% 50%}
+@media(max-width:860px){.place .frame img{aspect-ratio:4/3}.place figcaption{flex-wrap:wrap;gap:4px 16px}}
 .jobs{list-style:none;margin-top:clamp(56px,9vh,96px);border-bottom:1px solid var(--rule)}
 .jobs li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:6px 28px;padding:clamp(18px,2.6vh,28px) 0;border-top:1px solid var(--rule)}
 /* Trim the space above each column's first line so the tops of the capitals share one line */
@@ -572,6 +576,14 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     <li><span class="where">Santa Monica</span><h3>Back on the Beach Cafe</h3><p>The caf&eacute; on the sand beside the Annenberg Community Beach House.</p></li>
     <li><span class="where">Santa Monica</span><h3>Back on Broadway</h3><p>A neighborhood caf&eacute; that ran for nearly 40 years before closing in 2019.</p></li>
   </ul>
+</section>
+
+<!-- Aerial: USGS / USDA NAIP Plus, The National Map (public domain) -->
+<section class="place" aria-label="Santa Barbara from the air">
+  <figure class="lead">
+    <div class="frame"><img src="images/santa-barbara-waterfront.webp" srcset="images/santa-barbara-waterfront-1200.webp 1200w, images/santa-barbara-waterfront.webp 2000w" sizes="(max-width:860px) 200vw, 90vw" width="2000" height="875" alt="Aerial view of the Santa Barbara waterfront, with the harbor, West Beach and Stearns Wharf" loading="lazy" decoding="async"></div>
+    <figcaption><em>The Santa Barbara waterfront</em><span>Aerial: USGS</span></figcaption>
+  </figure>
 </section>
 
 <section class="contact dark" id="contact">
